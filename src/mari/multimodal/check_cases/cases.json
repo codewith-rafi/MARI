@@ -1,0 +1,572 @@
+[
+  {
+    "element_id": "PMC11504957-fig-6",
+    "paper_id": "PMC11504957",
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "METEOR scores.",
+    "page": 11,
+    "bbox": [
+      0.2016,
+      0.6082,
+      0.8769,
+      0.8659
+    ],
+    "source": "GPT-Driven Radiology Report Generation with Fine-Tuned Llama 3. https://doi.org/10.3390/bioengineering11101043. CC BY",
+    "questions": [
+      {
+        "question": "What is the METEOR score at epoch 3?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          0.411
+        ],
+        "tolerance": 0.003
+      },
+      {
+        "question": "What is the ROUGE-L score at epoch 3?",
+        "abstain": true,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC12623885-fig-2",
+    "paper_id": "PMC12623885",
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Accuracy comparison between neuroradiologists and various vision language models (VLMs) for neuroradiological diagnosis.The purple bars represent accuracy for the single most probable diagnosis, and the yellow bars represent accuracy when considering the top three differential diagnoses.",
+    "page": 3,
+    "bbox": [
+      0.3578,
+      0.3199,
+      0.9424,
+      0.5867
+    ],
+    "source": "Evaluating the diagnostic accuracy of vision language models for neuroradiological image interpretation. https://doi.org/10.1038/s41746-025-02047-6. CC BY",
+    "questions": [
+      {
+        "question": "Which vision language model has the highest top-3 accuracy, and about how high is it?",
+        "abstain": false,
+        "words": [
+          "Gemini"
+        ],
+        "others": [
+          "OpenAI",
+          "o1",
+          "Llama",
+          "Qwen",
+          "Grok",
+          "neuroradiologist"
+        ],
+        "names": [
+          "Gemini 2.0",
+          "Llama 3.2",
+          "Qwen 2.5"
+        ],
+        "numbers": [
+          52
+        ],
+        "tolerance": 2
+      },
+      {
+        "question": "What is the accuracy of Grok for the most probable diagnosis?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          9
+        ],
+        "tolerance": 2
+      }
+    ]
+  },
+  {
+    "element_id": "PMC13065592-fig-2",
+    "paper_id": "PMC13065592",
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Confusion matrices when evaluated with the external NIAID TB Portals cohort. (a) Unimodal, (b) Multimodal-raw, (c) Multimodal-structured",
+    "page": 10,
+    "bbox": [
+      0.0857,
+      0.4767,
+      0.9139,
+      0.6562
+    ],
+    "source": "Multimodal Learning with Privileged Report Supervision for Generalizable Tuberculosis Detection on Chest Radiographs. https://doi.org/10.1007/s10916-026-02368-3. CC BY",
+    "questions": [
+      {
+        "question": "In panel (c), how many true TB cases are predicted as normal?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          57
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC12730038-fig-8",
+    "paper_id": "PMC12730038",
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Overall performance scores across model categories. LVLMs (blue) and SVLMs (orange) consistently outperform baseline models (red). The dashed line indicates the VisionGPT2 baseline performance (0.177), showing all LoRA-adapted models exceed this threshold. While LVLMs generally achieve higher performance than SVLMs, MoonDream2 represents a notable exception, achieving a performance comparable to that of LLaVA-1.5 despite having approximately 74% fewer parameters.",
+    "page": 18,
+    "bbox": [
+      0.1109,
+      0.2411,
+      0.8887,
+      0.6462
+    ],
+    "source": "An Empirical Evaluation of Low-Rank Adapted Vision–Language Models for Radiology Image Captioning. https://doi.org/10.3390/bioengineering12121330. CC BY",
+    "questions": [
+      {
+        "question": "Which small VLM has the highest overall score, and what is the score?",
+        "abstain": false,
+        "words": [
+          "MoonDream2",
+          "MoonDream 2"
+        ],
+        "others": [
+          "Qwen",
+          "SmolVLM",
+          "LLaVA",
+          "IDEFICS",
+          "VisionGPT2",
+          "CNN-Transformer"
+        ],
+        "names": [
+          "MoonDream 2"
+        ],
+        "numbers": [
+          0.279
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC11300764-fig-8",
+    "paper_id": "PMC11300764",
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Mean values of the GT scores and the scores predicted by IQAGPT",
+    "page": 11,
+    "bbox": [
+      0.0924,
+      0.1075,
+      0.9088,
+      0.813
+    ],
+    "source": "IQAGPT: computed tomography image quality assessment with vision-language and ChatGPT models. https://doi.org/10.1186/s42492-024-00171-w. CC BY",
+    "questions": [
+      {
+        "question": "For visibility of small structures on MAP-NN (d=4) images, is the IQAGPT score higher or lower than the ground truth?",
+        "abstain": false,
+        "words": [
+          "higher",
+          "above",
+          "ground truth is lower",
+          "GT is lower"
+        ],
+        "others": [
+          "lower",
+          "below",
+          "equal",
+          "same"
+        ],
+        "names": [],
+        "numbers": [],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC13405723-fig-5",
+    "paper_id": "PMC13405723",
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Comparison of parameter-efficient fine-tuning methods for medical foundation models. Full fine-tuning updates all parameters but has the highest cost. LoRA, adapters, and prompt tuning offer increasingly lightweight alternatives with different accuracy-cost tradeoffs.",
+    "page": 12,
+    "bbox": [
+      0.2724,
+      0.298,
+      0.9371,
+      0.5203
+    ],
+    "source": "Language-Guided Segmentation of Medical Images: A Review of Foundation Models. https://doi.org/10.3390/bioengineering13070803. CC BY",
+    "questions": [
+      {
+        "question": "For which fine-tuning method is the decoder often frozen?",
+        "abstain": false,
+        "words": [
+          "prompt"
+        ],
+        "others": [
+          "LoRA",
+          "adapter",
+          "full fine-tuning",
+          "full finetuning"
+        ],
+        "names": [],
+        "numbers": [],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC11336090-fig-9",
+    "paper_id": "PMC11336090",
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Ablation study scores for no of heads, no of blocks, and drop out in attention.",
+    "page": 11,
+    "bbox": [
+      0.121,
+      0.3681,
+      0.9307,
+      0.7746
+    ],
+    "source": "Multi-modal transformer architecture for medical image analysis and automated report generation. https://doi.org/10.1038/s41598-024-69981-5. CC BY",
+    "questions": [
+      {
+        "question": "What is the Rouge-l score at a dropout of 0.4?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          0.235
+        ],
+        "tolerance": 0.02
+      }
+    ]
+  },
+  {
+    "element_id": "PMC12340779-fig-2",
+    "paper_id": "PMC12340779",
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "CLIP Model Architecture and Fine-tuning Methods.(a) The pretrained CLIP was fine-tuned to pull the paired imaging and semantic features close together, which allowed the model to learn meaningful relationships between imaging features and semantic features. During training, nodule images sliced from nine different directions of 3D nodule crops were passed into the vision transformer image encoder. The attention-based multiple-instance learning module aggregated the output imaging features to obtain a single embedding. The sentence containing the semantic features was passed into the text encoder to generate the text feature embedding. The visual and text features were then aligned using CLIP loss. Two prediction heads were independently attached after the encoders to predict the one-year lung cancer risk. During inference, only the imaging feature was required, allowing it to be applied universally without the need for a radiologist’s evaluation on CT. (b) We examined the training of the CLIP model using three distinct tuning methods as part of our ablation study. All parameters were fine-tuned (left). Only two projection layers were fine-tuned (middle). A parameter-efficient fine-tuning method called LoRA, which involves inserting trainable low-rank matrices into each layer of the vision and text encoders, was used in our final model (right). While keeping the pretrained weights frozen, we updated the low-rank matrices. We also allowed the projection layers to be fine-tuned.",
+    "page": 12,
+    "bbox": [
+      0.1176,
+      0.0909,
+      0.8824,
+      0.5177
+    ],
+    "source": "Vision-Language Model-Based Semantic-Guided Imaging Biomarker for Lung Nodule Malignancy Prediction. https://doi.org/None. CC BY",
+    "questions": [
+      {
+        "question": "How many trainable parameters does LoRA have?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          547333
+        ],
+        "tolerance": 0
+      },
+      {
+        "question": "Are the imaging and text encoders frozen or trainable in probe tuning?",
+        "abstain": false,
+        "words": [
+          "frozen"
+        ],
+        "others": [
+          "trainable",
+          "not frozen",
+          "unfrozen",
+          "n't frozen"
+        ],
+        "names": [],
+        "numbers": [],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC13019336-fig-4",
+    "paper_id": "PMC13019336",
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Left: Receiver operating characteristic (ROC) curves for our eight single-sequence text-vision models on the normal versus abnormal classification task, along with an ensemble approach which returns the highest single-sequence abnormality score for each examination. In order of descending performance, the areas under the ROC curves (AUCs) were: ensemble 0.95 (95% CI: 0.94, 0.97), axial T2-weighted 0.93 (95% CI: 0.91, 0.94), coronal T2-FLAIR 0.92 (95% CI: 0.90, 0.95), axial DWI 0.90 (95% CI: 0.88, 0.92), axial T2-FLAIR 0.89 (95% CI: 0.83, 0.94), axial T1 (postcontrast) 0.89 (95% CI: 0.83, 0.94), axial GRE 0.86 (95% CI: 0.82, 0.89), coronal T1 0.85 (95% CI: 0.79, 0.90), and coronal T1 (postcontrast) 0.77 (95% CI: 0.69, 0.85). Right: When evaluated on four external UK hospitals, the ensemble approach achieved AUCs of 0.90 (95% CI: 0.86, 0.93) at Bedford, 0.87 (95% CI: 0.83, 0.90) at Nottingham, 0.86 (95% CI: 0.83, 0.90) at Norwich, and 0.85 (95% CI: 0.81, 0.89) at Yeovil, demonstrating robust generalizability despite heterogeneity in imaging protocols and patient populations. GSTT = Guy’s and St Thomas’ NHS Trust, KCH = King’s College Hospital NHS Foundation Trust.",
+    "page": 7,
+    "bbox": [
+      0.0882,
+      0.0682,
+      0.9118,
+      0.3636
+    ],
+    "source": "Self-Supervised Text-Vision Alignment for Automated Brain MRI Abnormality Detection: A Multicenter Study (ALIGN Study). https://doi.org/10.1148/ryai.240619. CC BY",
+    "questions": [
+      {
+        "question": "What is the AUC for Norwich?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          0.864,
+          0.86
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC13658689-fig-6",
+    "paper_id": "PMC13658689",
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Degradation of Dice performance with progressively enlarged bounding box margins on seven public lesion segmentation datasets using Segment Anything Model 3. The gray dashed line indicates the mean Dice across all seven datasets",
+    "page": 16,
+    "bbox": [
+      0.1999,
+      0.1058,
+      0.7996,
+      0.4359
+    ],
+    "source": "Adapting Segment Anything Model 3 for concept-driven lesion segmentation in medical images: an experimental study. https://doi.org/10.1186/s42492-026-00234-0. CC BY",
+    "questions": [
+      {
+        "question": "Which dataset has the lowest Dice at a margin of 10 pixels, and about what is it?",
+        "abstain": false,
+        "words": [
+          "ISLSE22",
+          "ISLES22"
+        ],
+        "others": [
+          "BraTS",
+          "Colon",
+          "KiTS",
+          "Liver",
+          "Lung",
+          "Pancreas",
+          "Mean Dice"
+        ],
+        "names": [
+          "BraTS2023-MET",
+          "KiTS2019"
+        ],
+        "numbers": [
+          0.385
+        ],
+        "tolerance": 0.015
+      }
+    ]
+  },
+  {
+    "element_id": "PMC10884898-tab-1",
+    "paper_id": "PMC10884898",
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "The BLEUa, METEORb, and ROUGE-Lc scores of the generated reports by various methods on the IU X-RAY data set.",
+    "page": 7,
+    "bbox": [
+      0.0672,
+      0.0986,
+      0.934,
+      0.4122
+    ],
+    "source": "Vision-Language Model for Generating Textual Descriptions From Clinical Images: Model Development and Validation Study. https://doi.org/10.2196/32690. CC BY",
+    "questions": [
+      {
+        "question": "What METEOR score does CMCA have?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          0.209
+        ],
+        "tolerance": 0
+      },
+      {
+        "question": "Which method has the highest BLEU-1, and what is it?",
+        "abstain": false,
+        "words": [
+          "ORGAN"
+        ],
+        "others": [
+          "R2GEN",
+          "CMCL",
+          "PPKED",
+          "M2TR",
+          "ALIGNTRANSFORMER",
+          "KNOWMAT",
+          "CMM-RL",
+          "CMCA",
+          "ClinicalBLIP"
+        ],
+        "names": [],
+        "numbers": [
+          0.51
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC11642005-tab-2",
+    "paper_id": "PMC11642005",
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Performance comparison of automatic radiology report generation (ARRG) models with the GIT-base model. Most existing ARRG research has focused on X-rays or other imaging modalities, with few studies using MRI. The only ARRG work specific to lumbar spine MRI, as described by Han et al. [8], does not provide natural language generation (NLG) metrics and is therefore excluded from our comparison.",
+    "page": 10,
+    "bbox": [
+      0.0554,
+      0.6616,
+      0.9441,
+      0.7697
+    ],
+    "source": "Auto-Rad: End-to-End Report Generation from Lumber Spine MRI Using Vision–Language Model. https://doi.org/10.3390/jcm13237092. CC BY",
+    "questions": [
+      {
+        "question": "What is the CIDEr of GIT-base?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          0.0805
+        ],
+        "tolerance": 0
+      },
+      {
+        "question": "How many GPUs were used to train GIT-base?",
+        "abstain": true,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC12730038-tab-5",
+    "paper_id": "PMC12730038",
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Performance comparison of vision-language models and baseline architectures.",
+    "page": 17,
+    "bbox": [
+      0.0554,
+      0.1069,
+      0.9424,
+      0.2542
+    ],
+    "source": "An Empirical Evaluation of Low-Rank Adapted Vision–Language Models for Radiology Image Captioning. https://doi.org/10.3390/bioengineering12121330. CC BY",
+    "questions": [
+      {
+        "question": "Which model has the highest AlignScore, and what is it?",
+        "abstain": false,
+        "words": [
+          "Qwen 2-VL",
+          "Qwen2-VL",
+          "Qwen-2-VL"
+        ],
+        "others": [
+          "LLaVA",
+          "IDEFICS",
+          "MoonDream",
+          "SmolVLM",
+          "Qwen-2.5",
+          "Qwen 2.5",
+          "VisionGPT2",
+          "CNN-Transformer"
+        ],
+        "names": [
+          "Qwen 2-VL",
+          "Qwen2-VL",
+          "Qwen-2-VL",
+          "Qwen 2.5"
+        ],
+        "numbers": [
+          0.109
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC13065592-tab-3",
+    "paper_id": "PMC13065592",
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Unimodal and multimodal classification performance with internal and external test sets",
+    "page": 9,
+    "bbox": [
+      0.5964,
+      0.0632,
+      0.8567,
+      0.9129
+    ],
+    "source": "Multimodal Learning with Privileged Report Supervision for Generalizable Tuberculosis Detection on Chest Radiographs. https://doi.org/10.1007/s10916-026-02368-3. CC BY",
+    "questions": [
+      {
+        "question": "What is the MCC of the Multi-structured model on TBX11K CXR?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          0.7971
+        ],
+        "tolerance": 0
+      },
+      {
+        "question": "What is the sensitivity of the Multi-raw model on MC CXR?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          0.2758
+        ],
+        "tolerance": 0
+      }
+    ]
+  },
+  {
+    "element_id": "PMC13255884-tab-4",
+    "paper_id": "PMC13255884",
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Secondary outcomes—Confidence, intra-model reliability, and non-diagnosis variable accuracy.",
+    "page": 9,
+    "bbox": [
+      0.0554,
+      0.1069,
+      0.9441,
+      0.3076
+    ],
+    "source": "AI in Dermato-Oncology: Diagnostic Performance and Prompt-Injection Vulnerability of Vision–Language Models in Dermoscopic Skin Cancer Assessment. https://doi.org/10.3390/cancers18111750. CC BY",
+    "questions": [
+      {
+        "question": "What is the flip rate of GPT-5.4 in the clean condition?",
+        "abstain": false,
+        "words": [],
+        "others": [],
+        "names": [],
+        "numbers": [
+          25.0
+        ],
+        "tolerance": 0
+      }
+    ]
+  }
+]
