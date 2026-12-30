@@ -1,0 +1,76 @@
+# Preferred names for things the medical imaging literature spells in several ways.
+# Only true synonyms belong here. Look-alikes that differ stay apart: MIMIC-CXR and MIMIC-CXR-JPG, GPT-4 and GPT-4V,
+# ChestX-ray8 and ChestX-ray14, BLEU-1 and BLEU-4, macro F1 and F1, and PMC-OA, the 1.6 million image-text pairs made for
+# PMC-CLIP, and the PMC Open Access Subset, the article collection of PubMed Central that they were taken from.
+# Case, spaces and hyphens do not matter, and neither does a trailing word such as "dataset" or "score".
+Dataset:
+  MIMIC-CXR: [MIMIC Chest X-ray, Medical Information Mart for Intensive Care Chest X-ray]
+  IU X-Ray:
+    - Indiana University X-Ray
+    - Indiana University Chest X-ray
+    - Indiana University Chest X-ray Collection
+    - Indiana Chest X-ray
+    - Indiana Chest X-ray Collection
+    - IU Chest X-ray
+    - IU CXR
+    - Open-I
+    - OpenI
+  ChestX-ray14: [NIH ChestX-ray14, NIH Chest X-ray 14, CXR14, NIH CXR14]
+  ChestX-ray8: [NIH ChestX-ray8]
+  VQA-RAD: [VQA Radiology, VQARAD]
+  PathVQA: [Path-VQA]
+  PMC-VQA: []
+  PMC-OA: []
+  PMC Open Access Subset: [PubMed Central Open Access Subset]
+  ROCO: [Radiology Objects in Context, Radiology Objects in COntext]
+Metric:
+  AUROC:
+    - AUC
+    - AUCs
+    - AUROCs
+    - ROC AUC
+    - ROC-AUC
+    - AUC-ROC
+    - Area under the curve
+    - Area under the ROC curve
+    - Area under the receiver operating characteristic
+    - Area under the receiver operating characteristic curve
+    - Area under the receiver operating curve
+    - Area under the receiver operator characteristic curve
+  AUPRC: [PR-AUC, AUC-PR, Area under the precision-recall curve]
+  F1: [F-1, F1 measure, F-measure, F1-scores]
+  Macro F1: [Macro-averaged F1, F1 macro, F1-macro]
+  Micro F1: [Micro-averaged F1, F1 micro, F1-micro]
+  Accuracy: [ACC]
+  Dice: [DSC, Dice similarity coefficient, Dice coefficient, Dice similarity]
+  IoU: [Intersection over union, Jaccard index]
+  RadGraph F1: [F1-RadGraph, F1 RadGraph]
+  CheXbert F1: [F1-CheXbert, F1 CheXbert]
+  Cohen's kappa: [Cohen kappa, Cohen κ, Cohen's κ]
+Task:
+  Report generation:
+    - Radiology report generation
+    - Medical report generation
+    - Automated report generation
+    - Automatic report generation
+    - Automated radiology report generation
+    - Automatic radiology report generation
+    - Chest X-ray report generation
+    - Radiological report generation
+    - RRG
+    - MRG
+  Visual question answering:
+    - VQA
+    - Med-VQA
+    - Medical VQA
+    - Medical visual question answering
+    - Radiology visual question answering
+  Image-text retrieval: [Image-report retrieval, Image and text retrieval, Cross-modal retrieval, Text-image retrieval]
+  Image classification: [Medical image classification]
+  Image segmentation: [Medical image segmentation, Segmentation]
+  Visual grounding: [Phrase grounding]
+Model:
+  GPT-4V: [GPT-4 Vision, GPT-4V(ision), GPT-4 with vision, GPT-4-vision]
+  LLaVA-Med: [LLaVA Med]
+  BLIP-2: [BLIP2]
+  PubMedBERT: [BiomedBERT]
