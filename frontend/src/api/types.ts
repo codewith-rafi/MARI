@@ -1,0 +1,46 @@
+/** Short names for the generated types. Regenerate schema.d.ts with `npm run types`; never edit it by hand. */
+import type { components } from "./schema";
+
+type S = components["schemas"];
+
+export type AnswerStatus = S["AnswerStatus"];
+export type ApiError = S["ApiError"];
+export type AgentRole = S["AgentRole"];
+export type BBox = S["BBox"];
+export type Claim = S["Claim"];
+export type ClaimEdit = S["ClaimEdit"];
+export type ClaimVerdict = S["ClaimVerdict"];
+export type CellState = S["CellState"];
+export type ComparisonCell = S["ComparisonCell"];
+export type ComparisonTable = S["ComparisonTable"];
+export type CreateRunRequest = S["CreateRunRequest"];
+export type DocumentElement = S["DocumentElement"];
+export type EvidenceRecord = S["EvidenceRecord"];
+export type EntityMatches = S["ResolveEntityOutput"];
+export type ExperimentOverview = S["ExperimentOverview"];
+export type ExperimentSummary = S["ExperimentSummary"];
+export type GraphEdge = S["GraphEdge"];
+export type GraphEntity = S["GraphEntity"];
+export type GraphView = S["GraphView"];
+export type HealthResponse = S["HealthResponse"];
+export type LLMUsage = S["LLMUsage"];
+export type MetricEstimate = S["MetricEstimate"];
+export type PageContent = S["PageContent"];
+export type PageRegion = S["PageRegion"];
+export type PairedDifference = S["PairedDifference"];
+export type PaperDetail = S["PaperDetail"];
+export type PaperList = S["PaperList"];
+export type PaperSummary = S["PaperSummary"];
+export type ResearchPlan = S["ResearchPlan"];
+export type ResearchReport = S["ResearchReport"];
+export type ReviewRequest = S["ReviewRequest"];
+export type RunDetail = S["RunDetail"];
+export type RunError = S["RunError"];
+export type RunEvent = S["RunEventMessage"];
+export type RunList = S["RunList"];
+export type RunStatus = S["RunStatus"];
+export type RunSummary = S["RunSummary"];
+export type RunTotals = S["RunTotals"];
+export type ToolCallRecord = S["ToolCallRecord"];
+export type VerdictLabel = S["VerdictLabel"];
+export type VisualReading = S["VisualReading"];

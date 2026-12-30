@@ -1,0 +1,7500 @@
+{
+ "papers": {
+  "SAMPLEA": {
+   "paper_id": "SAMPLEA",
+   "title": "Sample paper A: SampleNet-A, an invented model that writes chest X-ray reports",
+   "authors": [
+    "Sample Author One",
+    "Sample Author Two"
+   ],
+   "year": 2025,
+   "journal": "Journal of Invented Samples",
+   "doi": null,
+   "license": "Sample",
+   "pages": 2,
+   "figures": 1,
+   "tables": 1,
+   "landing_page": null,
+   "derivatives_allowed": true,
+   "page_info": [
+    {
+     "page": 1,
+     "page_label": "101",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 224
+    },
+    {
+     "page": 2,
+     "page_label": "102",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 62
+    }
+   ],
+   "visuals": [
+    {
+     "element_id": "SAMPLEA-fig-1",
+     "paper_id": "SAMPLEA",
+     "kind": "figure",
+     "order": 7,
+     "region": {
+      "page": 1,
+      "page_label": "101",
+      "bbox": {
+       "x0": 0.1042,
+       "y0": 0.4573,
+       "x1": 0.8958,
+       "y1": 0.6219
+      }
+     },
+     "text": "",
+     "section_path": [
+      "1 Methods"
+     ],
+     "label": "Figure 1",
+     "caption": "Figure 1. Overview of SampleNet-A. The projection layer links the frozen image encoder to the decoder.",
+     "caption_region": {
+      "page": 1,
+      "page_label": "101",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.6282,
+       "x1": 0.9008,
+       "y1": 0.6517
+      }
+     },
+     "footnote": null,
+     "image_path": "images/SAMPLEA-fig-1.png",
+     "table": null,
+     "continues_previous": false,
+     "text_match": 1.0
+    },
+    {
+     "element_id": "SAMPLEA-tab-1",
+     "paper_id": "SAMPLEA",
+     "kind": "table",
+     "order": 12,
+     "region": {
+      "page": 2,
+      "page_label": "102",
+      "bbox": {
+       "x0": 0.1042,
+       "y0": 0.0937,
+       "x1": 0.8958,
+       "y1": 0.1696
+      }
+     },
+     "text": "Split | Studies | F1 | BLEU-4\nValidation | 1,000 | 0.52 | 0.11\nTest | 2,000 | 0.50 | 0.10",
+     "section_path": [
+      "2 Results"
+     ],
+     "label": "Table 1",
+     "caption": "Table 1. Invented results of SampleNet-A on the two Placeholder-CXR splits.",
+     "caption_region": {
+      "page": 2,
+      "page_label": "102",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.1759,
+       "x1": 0.9008,
+       "y1": 0.1995
+      }
+     },
+     "footnote": null,
+     "image_path": "images/SAMPLEA-tab-1.png",
+     "table": {
+      "n_rows": 3,
+      "n_cols": 4,
+      "cells": [
+       {
+        "row": 0,
+        "col": 0,
+        "text": "Split",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": true
+       },
+       {
+        "row": 0,
+        "col": 1,
+        "text": "Studies",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": true
+       },
+       {
+        "row": 0,
+        "col": 2,
+        "text": "F1",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": true
+       },
+       {
+        "row": 0,
+        "col": 3,
+        "text": "BLEU-4",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": true
+       },
+       {
+        "row": 1,
+        "col": 0,
+        "text": "Validation",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": false
+       },
+       {
+        "row": 1,
+        "col": 1,
+        "text": "1,000",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": false
+       },
+       {
+        "row": 1,
+        "col": 2,
+        "text": "0.52",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": false
+       },
+       {
+        "row": 1,
+        "col": 3,
+        "text": "0.11",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": false
+       },
+       {
+        "row": 2,
+        "col": 0,
+        "text": "Test",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": false
+       },
+       {
+        "row": 2,
+        "col": 1,
+        "text": "2,000",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": false
+       },
+       {
+        "row": 2,
+        "col": 2,
+        "text": "0.50",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": false
+       },
+       {
+        "row": 2,
+        "col": 3,
+        "text": "0.10",
+        "row_span": 1,
+        "col_span": 1,
+        "is_header": false
+       }
+      ],
+      "html": null
+     },
+     "continues_previous": false,
+     "text_match": 1.0
+    }
+   ]
+  },
+  "SAMPLEB": {
+   "paper_id": "SAMPLEB",
+   "title": "Sample paper B: SampleNet-B and retrieval of similar invented cases",
+   "authors": [
+    "Sample Author One",
+    "Sample Author Two"
+   ],
+   "year": 2026,
+   "journal": "Journal of Invented Samples",
+   "doi": null,
+   "license": "Sample",
+   "pages": 2,
+   "figures": 1,
+   "tables": 0,
+   "landing_page": null,
+   "derivatives_allowed": true,
+   "page_info": [
+    {
+     "page": 1,
+     "page_label": "1",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 158
+    },
+    {
+     "page": 2,
+     "page_label": "2",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 22
+    }
+   ],
+   "visuals": [
+    {
+     "element_id": "SAMPLEB-fig-2",
+     "paper_id": "SAMPLEB",
+     "kind": "figure",
+     "order": 10,
+     "region": {
+      "page": 1,
+      "page_label": "1",
+      "bbox": {
+       "x0": 0.1042,
+       "y0": 0.6089,
+       "x1": 0.8958,
+       "y1": 0.8241
+      }
+     },
+     "text": "",
+     "section_path": [
+      "2 Results"
+     ],
+     "label": "Figure 2",
+     "caption": "Figure 2. Invented F1 scores on Placeholder-CXR with and without retrieval.",
+     "caption_region": {
+      "page": 1,
+      "page_label": "1",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.8304,
+       "x1": 0.9008,
+       "y1": 0.8539
+      }
+     },
+     "footnote": null,
+     "image_path": "images/SAMPLEB-fig-2.png",
+     "table": null,
+     "continues_previous": false,
+     "text_match": 1.0
+    }
+   ]
+  },
+  "SAMPLEC": {
+   "paper_id": "SAMPLEC",
+   "title": "Sample paper C: an invented survey of evaluation practice",
+   "authors": [
+    "Sample Author One",
+    "Sample Author Two"
+   ],
+   "year": 2024,
+   "journal": "Journal of Invented Samples",
+   "doi": null,
+   "license": "Sample",
+   "pages": 1,
+   "figures": 0,
+   "tables": 0,
+   "landing_page": null,
+   "derivatives_allowed": true,
+   "page_info": [
+    {
+     "page": 1,
+     "page_label": "55",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 70
+    }
+   ],
+   "visuals": []
+  }
+ },
+ "pages": {
+  "SAMPLEA": {
+   "1": {
+    "paper_id": "SAMPLEA",
+    "page": {
+     "page": 1,
+     "page_label": "101",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 224
+    },
+    "elements": [
+     {
+      "element_id": "SAMPLEA-p001-b000",
+      "paper_id": "SAMPLEA",
+      "kind": "title",
+      "order": 0,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.0924,
+        "x1": 0.9008,
+        "y1": 0.1629
+       }
+      },
+      "text": "Sample paper A: SampleNet-A, an invented model that writes chest X-ray reports",
+      "section_path": [],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b001",
+      "paper_id": "SAMPLEA",
+      "kind": "paragraph",
+      "order": 1,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.173,
+        "x1": 0.9008,
+        "y1": 0.1976
+       }
+      },
+      "text": "Sample Author One, Sample Author Two",
+      "section_path": [],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b002",
+      "paper_id": "SAMPLEA",
+      "kind": "heading",
+      "order": 2,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.2077,
+        "x1": 0.9008,
+        "y1": 0.2395
+       }
+      },
+      "text": "Abstract",
+      "section_path": [
+       "Abstract"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b003",
+      "paper_id": "SAMPLEA",
+      "kind": "paragraph",
+      "order": 3,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.2497,
+        "x1": 0.9008,
+        "y1": 0.2943
+       }
+      },
+      "text": "This document was written to test a user interface. The model, the dataset and every number in it are invented, and nothing here describes real research.",
+      "section_path": [
+       "Abstract"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b004",
+      "paper_id": "SAMPLEA",
+      "kind": "heading",
+      "order": 4,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.3045,
+        "x1": 0.9008,
+        "y1": 0.3363
+       }
+      },
+      "text": "1 Methods",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b005",
+      "paper_id": "SAMPLEA",
+      "kind": "paragraph",
+      "order": 5,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.3464,
+        "x1": 0.9008,
+        "y1": 0.3911
+       }
+      },
+      "text": "SampleNet-A joins a vision transformer to a language decoder through a small projection layer. The image encoder is frozen, and only the projection layer and the decoder are trained.",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b006",
+      "paper_id": "SAMPLEA",
+      "kind": "paragraph",
+      "order": 6,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.4012,
+        "x1": 0.9008,
+        "y1": 0.4459
+       }
+      },
+      "text": "The model was trained on Placeholder-CXR, an invented collection of 12,345 image and report pairs. Studies from the same patient were kept in the same split.",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-fig-1",
+      "paper_id": "SAMPLEA",
+      "kind": "figure",
+      "order": 7,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.1042,
+        "y0": 0.4573,
+        "x1": 0.8958,
+        "y1": 0.6219
+       }
+      },
+      "text": "",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": "Figure 1",
+      "caption": "Figure 1. Overview of SampleNet-A. The projection layer links the frozen image encoder to the decoder.",
+      "caption_region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.6282,
+        "x1": 0.9008,
+        "y1": 0.6517
+       }
+      },
+      "footnote": null,
+      "image_path": "images/SAMPLEA-fig-1.png",
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b008",
+      "paper_id": "SAMPLEA",
+      "kind": "paragraph",
+      "order": 8,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.6618,
+        "x1": 0.9008,
+        "y1": 0.7065
+       }
+      },
+      "text": "Training ran for ten epochs on one graphics card. The learning rate was chosen on the validation split, and the test split was opened once, after all choices had been made.",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b009",
+      "paper_id": "SAMPLEA",
+      "kind": "paragraph",
+      "order": 9,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.7166,
+        "x1": 0.9008,
+        "y1": 0.7613
+       }
+      },
+      "text": "Reports were lower-cased and shortened to 256 tokens. Images were resized to 384 by 384 pixels without cropping, so that the edges of the lungs stayed visible.",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b010",
+      "paper_id": "SAMPLEA",
+      "kind": "heading",
+      "order": 10,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.7714,
+        "x1": 0.9008,
+        "y1": 0.8033
+       }
+      },
+      "text": "2 Results",
+      "section_path": [
+       "2 Results"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p001-b011",
+      "paper_id": "SAMPLEA",
+      "kind": "paragraph",
+      "order": 11,
+      "region": {
+       "page": 1,
+       "page_label": "101",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.8134,
+        "x1": 0.9008,
+        "y1": 0.8581
+       }
+      },
+      "text": "On the Placeholder-CXR test split, SampleNet-A reached an F1 score of 0.50 and a BLEU-4 score of 0.10. Table 1 lists the results for each split.",
+      "section_path": [
+       "2 Results"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     }
+    ]
+   },
+   "2": {
+    "paper_id": "SAMPLEA",
+    "page": {
+     "page": 2,
+     "page_label": "102",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 62
+    },
+    "elements": [
+     {
+      "element_id": "SAMPLEA-tab-1",
+      "paper_id": "SAMPLEA",
+      "kind": "table",
+      "order": 12,
+      "region": {
+       "page": 2,
+       "page_label": "102",
+       "bbox": {
+        "x0": 0.1042,
+        "y0": 0.0937,
+        "x1": 0.8958,
+        "y1": 0.1696
+       }
+      },
+      "text": "Split | Studies | F1 | BLEU-4\nValidation | 1,000 | 0.52 | 0.11\nTest | 2,000 | 0.50 | 0.10",
+      "section_path": [
+       "2 Results"
+      ],
+      "label": "Table 1",
+      "caption": "Table 1. Invented results of SampleNet-A on the two Placeholder-CXR splits.",
+      "caption_region": {
+       "page": 2,
+       "page_label": "102",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.1759,
+        "x1": 0.9008,
+        "y1": 0.1995
+       }
+      },
+      "footnote": null,
+      "image_path": "images/SAMPLEA-tab-1.png",
+      "table": {
+       "n_rows": 3,
+       "n_cols": 4,
+       "cells": [
+        {
+         "row": 0,
+         "col": 0,
+         "text": "Split",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": true
+        },
+        {
+         "row": 0,
+         "col": 1,
+         "text": "Studies",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": true
+        },
+        {
+         "row": 0,
+         "col": 2,
+         "text": "F1",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": true
+        },
+        {
+         "row": 0,
+         "col": 3,
+         "text": "BLEU-4",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": true
+        },
+        {
+         "row": 1,
+         "col": 0,
+         "text": "Validation",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": false
+        },
+        {
+         "row": 1,
+         "col": 1,
+         "text": "1,000",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": false
+        },
+        {
+         "row": 1,
+         "col": 2,
+         "text": "0.52",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": false
+        },
+        {
+         "row": 1,
+         "col": 3,
+         "text": "0.11",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": false
+        },
+        {
+         "row": 2,
+         "col": 0,
+         "text": "Test",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": false
+        },
+        {
+         "row": 2,
+         "col": 1,
+         "text": "2,000",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": false
+        },
+        {
+         "row": 2,
+         "col": 2,
+         "text": "0.50",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": false
+        },
+        {
+         "row": 2,
+         "col": 3,
+         "text": "0.10",
+         "row_span": 1,
+         "col_span": 1,
+         "is_header": false
+        }
+       ],
+       "html": null
+      },
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p002-b001",
+      "paper_id": "SAMPLEA",
+      "kind": "heading",
+      "order": 13,
+      "region": {
+       "page": 2,
+       "page_label": "102",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.2096,
+        "x1": 0.9008,
+        "y1": 0.2414
+       }
+      },
+      "text": "3 Limitations",
+      "section_path": [
+       "3 Limitations"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEA-p002-b002",
+      "paper_id": "SAMPLEA",
+      "kind": "paragraph",
+      "order": 14,
+      "region": {
+       "page": 2,
+       "page_label": "102",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.2515,
+        "x1": 0.9008,
+        "y1": 0.2962
+       }
+      },
+      "text": "All images came from a single invented hospital, so the results may not hold elsewhere. We did not compare the generated reports with reports written by radiologists.",
+      "section_path": [
+       "3 Limitations"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     }
+    ]
+   }
+  },
+  "SAMPLEB": {
+   "1": {
+    "paper_id": "SAMPLEB",
+    "page": {
+     "page": 1,
+     "page_label": "1",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 158
+    },
+    "elements": [
+     {
+      "element_id": "SAMPLEB-p001-b000",
+      "paper_id": "SAMPLEB",
+      "kind": "title",
+      "order": 0,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.0924,
+        "x1": 0.9008,
+        "y1": 0.1629
+       }
+      },
+      "text": "Sample paper B: SampleNet-B and retrieval of similar invented cases",
+      "section_path": [],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b001",
+      "paper_id": "SAMPLEB",
+      "kind": "paragraph",
+      "order": 1,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.173,
+        "x1": 0.9008,
+        "y1": 0.1976
+       }
+      },
+      "text": "Sample Author One, Sample Author Two",
+      "section_path": [],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b002",
+      "paper_id": "SAMPLEB",
+      "kind": "heading",
+      "order": 2,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.2077,
+        "x1": 0.9008,
+        "y1": 0.2395
+       }
+      },
+      "text": "Abstract",
+      "section_path": [
+       "Abstract"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b003",
+      "paper_id": "SAMPLEB",
+      "kind": "paragraph",
+      "order": 3,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.2497,
+        "x1": 0.9008,
+        "y1": 0.2943
+       }
+      },
+      "text": "This document was written to test a user interface. The model, the dataset and every number in it are invented, and nothing here describes real research.",
+      "section_path": [
+       "Abstract"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b004",
+      "paper_id": "SAMPLEB",
+      "kind": "heading",
+      "order": 4,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.3045,
+        "x1": 0.9008,
+        "y1": 0.3363
+       }
+      },
+      "text": "1 Methods",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b005",
+      "paper_id": "SAMPLEB",
+      "kind": "paragraph",
+      "order": 5,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.3464,
+        "x1": 0.9008,
+        "y1": 0.3911
+       }
+      },
+      "text": "SampleNet-B first retrieves five similar cases and then writes a report with those cases in its context. The encoder and the decoder are trained together.",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b006",
+      "paper_id": "SAMPLEB",
+      "kind": "paragraph",
+      "order": 6,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.4012,
+        "x1": 0.9008,
+        "y1": 0.4459
+       }
+      },
+      "text": "We trained SampleNet-B on Placeholder-CXR and on Example-Reports, a second invented collection with 6,789 studies.",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b007",
+      "paper_id": "SAMPLEB",
+      "kind": "paragraph",
+      "order": 7,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.456,
+        "x1": 0.9008,
+        "y1": 0.5007
+       }
+      },
+      "text": "The index was rebuilt after each epoch. Cases from the patient being reported were removed from the results before they reached the decoder.",
+      "section_path": [
+       "1 Methods"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b008",
+      "paper_id": "SAMPLEB",
+      "kind": "heading",
+      "order": 8,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.5108,
+        "x1": 0.9008,
+        "y1": 0.5427
+       }
+      },
+      "text": "2 Results",
+      "section_path": [
+       "2 Results"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b009",
+      "paper_id": "SAMPLEB",
+      "kind": "paragraph",
+      "order": 9,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.5528,
+        "x1": 0.9008,
+        "y1": 0.5975
+       }
+      },
+      "text": "SampleNet-B obtained an F1 score of 0.60 on the Placeholder-CXR test split. Without retrieval the score fell to 0.55.",
+      "section_path": [
+       "2 Results"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-fig-2",
+      "paper_id": "SAMPLEB",
+      "kind": "figure",
+      "order": 10,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.1042,
+        "y0": 0.6089,
+        "x1": 0.8958,
+        "y1": 0.8241
+       }
+      },
+      "text": "",
+      "section_path": [
+       "2 Results"
+      ],
+      "label": "Figure 2",
+      "caption": "Figure 2. Invented F1 scores on Placeholder-CXR with and without retrieval.",
+      "caption_region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.8304,
+        "x1": 0.9008,
+        "y1": 0.8539
+       }
+      },
+      "footnote": null,
+      "image_path": "images/SAMPLEB-fig-2.png",
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEB-p001-b011",
+      "paper_id": "SAMPLEB",
+      "kind": "heading",
+      "order": 11,
+      "region": {
+       "page": 1,
+       "page_label": "1",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.864,
+        "x1": 0.9008,
+        "y1": 0.8958
+       }
+      },
+      "text": "3 Limitations",
+      "section_path": [
+       "3 Limitations"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     }
+    ]
+   },
+   "2": {
+    "paper_id": "SAMPLEB",
+    "page": {
+     "page": 2,
+     "page_label": "2",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 22
+    },
+    "elements": [
+     {
+      "element_id": "SAMPLEB-p002-b000",
+      "paper_id": "SAMPLEB",
+      "kind": "paragraph",
+      "order": 12,
+      "region": {
+       "page": 2,
+       "page_label": "2",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.0924,
+        "x1": 0.9008,
+        "y1": 0.1191
+       }
+      },
+      "text": "Retrieval added 1.5 seconds to each report. External validation was not performed.",
+      "section_path": [
+       "3 Limitations"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     }
+    ]
+   }
+  },
+  "SAMPLEC": {
+   "1": {
+    "paper_id": "SAMPLEC",
+    "page": {
+     "page": 1,
+     "page_label": "55",
+     "width_pt": 595.0,
+     "height_pt": 790.0,
+     "word_count": 70
+    },
+    "elements": [
+     {
+      "element_id": "SAMPLEC-p001-b000",
+      "paper_id": "SAMPLEC",
+      "kind": "title",
+      "order": 0,
+      "region": {
+       "page": 1,
+       "page_label": "55",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.0924,
+        "x1": 0.9008,
+        "y1": 0.1339
+       }
+      },
+      "text": "Sample paper C: an invented survey of evaluation practice",
+      "section_path": [],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEC-p001-b001",
+      "paper_id": "SAMPLEC",
+      "kind": "paragraph",
+      "order": 1,
+      "region": {
+       "page": 1,
+       "page_label": "55",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.144,
+        "x1": 0.9008,
+        "y1": 0.1685
+       }
+      },
+      "text": "Sample Author One, Sample Author Two",
+      "section_path": [],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEC-p001-b002",
+      "paper_id": "SAMPLEC",
+      "kind": "heading",
+      "order": 2,
+      "region": {
+       "page": 1,
+       "page_label": "55",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.1787,
+        "x1": 0.9008,
+        "y1": 0.2105
+       }
+      },
+      "text": "1 Findings",
+      "section_path": [
+       "1 Findings"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEC-p001-b003",
+      "paper_id": "SAMPLEC",
+      "kind": "paragraph",
+      "order": 3,
+      "region": {
+       "page": 1,
+       "page_label": "55",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.2206,
+        "x1": 0.9008,
+        "y1": 0.2653
+       }
+      },
+      "text": "Of the ten invented systems reviewed, two were tested on images from a hospital that had not supplied training data.",
+      "section_path": [
+       "1 Findings"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     },
+     {
+      "element_id": "SAMPLEC-p001-b004",
+      "paper_id": "SAMPLEC",
+      "kind": "paragraph",
+      "order": 4,
+      "region": {
+       "page": 1,
+       "page_label": "55",
+       "bbox": {
+        "x0": 0.0992,
+        "y0": 0.2754,
+        "x1": 0.9008,
+        "y1": 0.3201
+       }
+      },
+      "text": "The remaining systems reported results on a held-out part of their own training collection. This document is a sample for testing an interface.",
+      "section_path": [
+       "1 Findings"
+      ],
+      "label": null,
+      "caption": null,
+      "caption_region": null,
+      "footnote": null,
+      "image_path": null,
+      "table": null,
+      "continues_previous": false,
+      "text_match": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "evidence": {
+  "ev-336ed73e1d355803": {
+   "evidence_id": "ev-336ed73e1d355803",
+   "paper_id": "SAMPLEA",
+   "kind": "text",
+   "quote": "SampleNet-A joins a vision transformer to a language decoder through a small projection layer. The image encoder is frozen, and only the projection layer and the decoder are trained.",
+   "locator": {
+    "paper_id": "SAMPLEA",
+    "element_id": "SAMPLEA-p001-b005",
+    "regions": [
+     {
+      "page": 1,
+      "page_label": "101",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.3464,
+       "x1": 0.9008,
+       "y1": 0.3911
+      }
+     }
+    ],
+    "label": null,
+    "section_path": [
+     "1 Methods"
+    ],
+    "chunk_id": "SAMPLEA-c0005"
+   },
+   "interpretation": null
+  },
+  "ev-93748cb48f46c6c9": {
+   "evidence_id": "ev-93748cb48f46c6c9",
+   "paper_id": "SAMPLEA",
+   "kind": "text",
+   "quote": "The model was trained on Placeholder-CXR, an invented collection of 12,345 image and report pairs.",
+   "locator": {
+    "paper_id": "SAMPLEA",
+    "element_id": "SAMPLEA-p001-b006",
+    "regions": [
+     {
+      "page": 1,
+      "page_label": "101",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.4012,
+       "x1": 0.9008,
+       "y1": 0.4459
+      }
+     }
+    ],
+    "label": null,
+    "section_path": [
+     "1 Methods"
+    ],
+    "chunk_id": "SAMPLEA-c0006"
+   },
+   "interpretation": null
+  },
+  "ev-34d33feb53126029": {
+   "evidence_id": "ev-34d33feb53126029",
+   "paper_id": "SAMPLEA",
+   "kind": "text",
+   "quote": "On the Placeholder-CXR test split, SampleNet-A reached an F1 score of 0.50 and a BLEU-4 score of 0.10.",
+   "locator": {
+    "paper_id": "SAMPLEA",
+    "element_id": "SAMPLEA-p001-b011",
+    "regions": [
+     {
+      "page": 1,
+      "page_label": "101",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.8134,
+       "x1": 0.9008,
+       "y1": 0.8581
+      }
+     }
+    ],
+    "label": null,
+    "section_path": [
+     "2 Results"
+    ],
+    "chunk_id": "SAMPLEA-c0011"
+   },
+   "interpretation": null
+  },
+  "ev-164117d4f05c1c1a": {
+   "evidence_id": "ev-164117d4f05c1c1a",
+   "paper_id": "SAMPLEA",
+   "kind": "text",
+   "quote": "All images came from a single invented hospital, so the results may not hold elsewhere.",
+   "locator": {
+    "paper_id": "SAMPLEA",
+    "element_id": "SAMPLEA-p002-b002",
+    "regions": [
+     {
+      "page": 2,
+      "page_label": "102",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.2515,
+       "x1": 0.9008,
+       "y1": 0.2962
+      }
+     }
+    ],
+    "label": null,
+    "section_path": [
+     "3 Limitations"
+    ],
+    "chunk_id": "SAMPLEA-c0014"
+   },
+   "interpretation": null
+  },
+  "ev-63f15395be006b74": {
+   "evidence_id": "ev-63f15395be006b74",
+   "paper_id": "SAMPLEA",
+   "kind": "table",
+   "quote": "Table 1. Invented results of SampleNet-A on the two Placeholder-CXR splits.\nSplit | Studies | F1 | BLEU-4\nValidation | 1,000 | 0.52 | 0.11\nTest | 2,000 | 0.50 | 0.10",
+   "locator": {
+    "paper_id": "SAMPLEA",
+    "element_id": "SAMPLEA-tab-1",
+    "regions": [
+     {
+      "page": 2,
+      "page_label": "102",
+      "bbox": {
+       "x0": 0.1042,
+       "y0": 0.0937,
+       "x1": 0.8958,
+       "y1": 0.1696
+      }
+     }
+    ],
+    "label": "Table 1",
+    "section_path": [
+     "2 Results"
+    ],
+    "chunk_id": null
+   },
+   "interpretation": null
+  },
+  "ev-99cf60137a215aec": {
+   "evidence_id": "ev-99cf60137a215aec",
+   "paper_id": "SAMPLEA",
+   "kind": "figure",
+   "quote": "Figure 1. Overview of SampleNet-A. The projection layer links the frozen image encoder to the decoder.",
+   "locator": {
+    "paper_id": "SAMPLEA",
+    "element_id": "SAMPLEA-fig-1",
+    "regions": [
+     {
+      "page": 1,
+      "page_label": "101",
+      "bbox": {
+       "x0": 0.1042,
+       "y0": 0.4573,
+       "x1": 0.8958,
+       "y1": 0.6219
+      }
+     }
+    ],
+    "label": "Figure 1",
+    "section_path": [
+     "1 Methods"
+    ],
+    "chunk_id": null
+   },
+   "interpretation": {
+    "element_id": "SAMPLEA-fig-1",
+    "model": "sample-vlm",
+    "prompt_sha": "000000000000",
+    "question": "How do the parts connect?",
+    "description": "Five boxes joined left to right by arrows: chest X-ray, frozen image encoder, projection layer, language decoder, report.",
+    "readings": [
+     {
+      "name": "Component 3",
+      "value": "Projection layer",
+      "unit": null,
+      "check": "matched",
+      "matched_element_id": "SAMPLEA-p001-b005"
+     }
+    ]
+   }
+  },
+  "ev-60abcf80e288a000": {
+   "evidence_id": "ev-60abcf80e288a000",
+   "paper_id": "SAMPLEB",
+   "kind": "text",
+   "quote": "SampleNet-B first retrieves five similar cases and then writes a report with those cases in its context.",
+   "locator": {
+    "paper_id": "SAMPLEB",
+    "element_id": "SAMPLEB-p001-b005",
+    "regions": [
+     {
+      "page": 1,
+      "page_label": "1",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.3464,
+       "x1": 0.9008,
+       "y1": 0.3911
+      }
+     }
+    ],
+    "label": null,
+    "section_path": [
+     "1 Methods"
+    ],
+    "chunk_id": "SAMPLEB-c0005"
+   },
+   "interpretation": null
+  },
+  "ev-8cf83dd78b460224": {
+   "evidence_id": "ev-8cf83dd78b460224",
+   "paper_id": "SAMPLEB",
+   "kind": "text",
+   "quote": "We trained SampleNet-B on Placeholder-CXR and on Example-Reports, a second invented collection with 6,789 studies.",
+   "locator": {
+    "paper_id": "SAMPLEB",
+    "element_id": "SAMPLEB-p001-b006",
+    "regions": [
+     {
+      "page": 1,
+      "page_label": "1",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.4012,
+       "x1": 0.9008,
+       "y1": 0.4459
+      }
+     }
+    ],
+    "label": null,
+    "section_path": [
+     "1 Methods"
+    ],
+    "chunk_id": "SAMPLEB-c0006"
+   },
+   "interpretation": null
+  },
+  "ev-f0e566019e2fcadd": {
+   "evidence_id": "ev-f0e566019e2fcadd",
+   "paper_id": "SAMPLEB",
+   "kind": "text",
+   "quote": "SampleNet-B obtained an F1 score of 0.60 on the Placeholder-CXR test split.",
+   "locator": {
+    "paper_id": "SAMPLEB",
+    "element_id": "SAMPLEB-p001-b009",
+    "regions": [
+     {
+      "page": 1,
+      "page_label": "1",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.5528,
+       "x1": 0.9008,
+       "y1": 0.5975
+      }
+     }
+    ],
+    "label": null,
+    "section_path": [
+     "2 Results"
+    ],
+    "chunk_id": "SAMPLEB-c0009"
+   },
+   "interpretation": null
+  },
+  "ev-9722283991090511": {
+   "evidence_id": "ev-9722283991090511",
+   "paper_id": "SAMPLEB",
+   "kind": "text",
+   "quote": "External validation was not performed.",
+   "locator": {
+    "paper_id": "SAMPLEB",
+    "element_id": "SAMPLEB-p002-b000",
+    "regions": [
+     {
+      "page": 2,
+      "page_label": "2",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.0924,
+       "x1": 0.9008,
+       "y1": 0.1191
+      }
+     }
+    ],
+    "label": null,
+    "section_path": [
+     "3 Limitations"
+    ],
+    "chunk_id": "SAMPLEB-c0012"
+   },
+   "interpretation": null
+  },
+  "ev-09acf109e9e69bd3": {
+   "evidence_id": "ev-09acf109e9e69bd3",
+   "paper_id": "SAMPLEB",
+   "kind": "figure",
+   "quote": "Figure 2. Invented F1 scores on Placeholder-CXR with and without retrieval.",
+   "locator": {
+    "paper_id": "SAMPLEB",
+    "element_id": "SAMPLEB-fig-2",
+    "regions": [
+     {
+      "page": 1,
+      "page_label": "1",
+      "bbox": {
+       "x0": 0.1042,
+       "y0": 0.6089,
+       "x1": 0.8958,
+       "y1": 0.8241
+      }
+     }
+    ],
+    "label": "Figure 2",
+    "section_path": [
+     "2 Results"
+    ],
+    "chunk_id": null
+   },
+   "interpretation": {
+    "element_id": "SAMPLEB-fig-2",
+    "model": "sample-vlm",
+    "prompt_sha": "000000000000",
+    "question": "What F1 score does each bar show?",
+    "description": "Three bars that rise from left to right: no retrieval, one case, five cases.",
+    "readings": [
+     {
+      "name": "No retrieval",
+      "value": "0.55",
+      "unit": null,
+      "check": "matched",
+      "matched_element_id": "SAMPLEB-p001-b009"
+     },
+     {
+      "name": "1 case",
+      "value": "0.57",
+      "unit": null,
+      "check": "printed",
+      "matched_element_id": null
+     },
+     {
+      "name": "5 cases",
+      "value": "0.62",
+      "unit": null,
+      "check": "mismatched",
+      "matched_element_id": "SAMPLEB-p001-b009"
+     }
+    ]
+   }
+  },
+  "ev-cf987996be83d2dd": {
+   "evidence_id": "ev-cf987996be83d2dd",
+   "paper_id": "SAMPLEC",
+   "kind": "text",
+   "quote": "Of the ten invented systems reviewed, two were tested on images from a hospital that had not supplied training data.",
+   "locator": {
+    "paper_id": "SAMPLEC",
+    "element_id": "SAMPLEC-p001-b003",
+    "regions": [
+     {
+      "page": 1,
+      "page_label": "55",
+      "bbox": {
+       "x0": 0.0992,
+       "y0": 0.2206,
+       "x1": 0.9008,
+       "y1": 0.2653
+      }
+     }
+    ],
+    "label": null,
+    "section_path": [
+     "1 Findings"
+    ],
+    "chunk_id": "SAMPLEC-c0003"
+   },
+   "interpretation": null
+  }
+ },
+ "runs": [
+  {
+   "run_id": "sample-review",
+   "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+   "experiment_id": "E6",
+   "status": "awaiting_review",
+   "created_at": "2026-01-01T13:00:00Z",
+   "finished_at": null,
+   "totals": {
+    "llm_calls": 5,
+    "tool_calls": 10,
+    "input_tokens": 17000,
+    "output_tokens": 2850,
+    "cost_usd": 0.005,
+    "latency_ms": 23300.0
+   },
+   "answer_status": "answered",
+   "plan": {
+    "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+    "sub_questions": [
+     {
+      "sub_question_id": "sq-01",
+      "text": "Which architecture does each model use?",
+      "needs": [
+       "text",
+       "figure"
+      ],
+      "search_queries": [
+       "model architecture encoder decoder"
+      ],
+      "entity_names": [
+       "SampleNet-A",
+       "SampleNet-B"
+      ],
+      "paper_ids": null,
+      "depends_on": []
+     },
+     {
+      "sub_question_id": "sq-02",
+      "text": "Which datasets were used for training?",
+      "needs": [
+       "text",
+       "graph"
+      ],
+      "search_queries": [
+       "trained on dataset"
+      ],
+      "entity_names": [
+       "Placeholder-CXR"
+      ],
+      "paper_ids": null,
+      "depends_on": []
+     },
+     {
+      "sub_question_id": "sq-03",
+      "text": "What results and limitations are reported?",
+      "needs": [
+       "text",
+       "table"
+      ],
+      "search_queries": [
+       "F1 score test split",
+       "limitations external validation"
+      ],
+      "entity_names": [],
+      "paper_ids": null,
+      "depends_on": [
+       "sq-02"
+      ]
+     }
+    ],
+    "comparison_columns": [
+     "Architecture",
+     "Training data",
+     "Test F1",
+     "F1, one case",
+     "Speed",
+     "Limitation"
+    ],
+    "rationale": "The question asks for four properties of each model. Results need tables, and the architectures are drawn in figures."
+   },
+   "report": {
+    "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+    "status": "answered",
+    "abstention_reason": null,
+    "claims": [
+     {
+      "claim_id": "cl-001",
+      "kind": "fact",
+      "text": "SampleNet-A connects a frozen vision transformer to a language decoder through a projection layer.",
+      "evidence_ids": [
+       "ev-336ed73e1d355803",
+       "ev-99cf60137a215aec"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-002",
+      "kind": "fact",
+      "text": "SampleNet-B retrieves five similar cases before it writes a report.",
+      "evidence_ids": [
+       "ev-60abcf80e288a000"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-003",
+      "kind": "fact",
+      "text": "SampleNet-A was trained on Placeholder-CXR, which holds 12,345 image and report pairs.",
+      "evidence_ids": [
+       "ev-93748cb48f46c6c9"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-004",
+      "kind": "fact",
+      "text": "SampleNet-B was trained on Placeholder-CXR and Example-Reports.",
+      "evidence_ids": [
+       "ev-8cf83dd78b460224"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-005",
+      "kind": "number",
+      "text": "SampleNet-A reached an F1 score of 0.50 on the Placeholder-CXR test split.",
+      "evidence_ids": [
+       "ev-34d33feb53126029",
+       "ev-63f15395be006b74"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-006",
+      "kind": "number",
+      "text": "SampleNet-B reached an F1 score of 0.60 on the same split.",
+      "evidence_ids": [
+       "ev-f0e566019e2fcadd"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-007",
+      "kind": "comparison",
+      "text": "SampleNet-B scored higher than SampleNet-A because it retrieves similar cases.",
+      "evidence_ids": [
+       "ev-34d33feb53126029",
+       "ev-f0e566019e2fcadd"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-008",
+      "kind": "visual",
+      "text": "In the bar chart, the F1 score rises as more cases are retrieved, to 0.62 with five cases.",
+      "evidence_ids": [
+       "ev-09acf109e9e69bd3"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-009",
+      "kind": "limitation",
+      "text": "SampleNet-A was developed on images from a single hospital.",
+      "evidence_ids": [
+       "ev-164117d4f05c1c1a"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-010",
+      "kind": "limitation",
+      "text": "SampleNet-B was not validated on outside data.",
+      "evidence_ids": [
+       "ev-9722283991090511"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-011",
+      "kind": "gap",
+      "text": "Neither model appears to have been tested at a hospital that did not supply training data, and testing at outside hospitals may be uncommon in this field.",
+      "evidence_ids": [
+       "ev-164117d4f05c1c1a",
+       "ev-9722283991090511",
+       "ev-cf987996be83d2dd"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-012",
+      "kind": "visual",
+      "text": "With one retrieved case, SampleNet-B reached an F1 score of 0.57.",
+      "evidence_ids": [
+       "ev-09acf109e9e69bd3"
+      ],
+      "unconfirmed_reading": true
+     },
+     {
+      "claim_id": "cl-013",
+      "kind": "limitation",
+      "text": "Retrieval made SampleNet-B slower by 1.5 seconds for each report.",
+      "evidence_ids": [
+       "ev-9722283991090511"
+      ],
+      "unconfirmed_reading": false
+     }
+    ],
+    "verdicts": [
+     {
+      "claim_id": "cl-001",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-002",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-003",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-004",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-005",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-006",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-007",
+      "label": "partial",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": false,
+        "detail": "The cause is not stated in either passage."
+       }
+      ],
+      "rationale": "The scores support the ranking. The passages do not compare the two models, so the cause is not shown.",
+      "suggested_fix": "SampleNet-B reported a higher F1 score than SampleNet-A on the same split."
+     },
+     {
+      "claim_id": "cl-008",
+      "label": "contradicted",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": false,
+        "detail": "0.62 is not in the printed text; the paper states 0.60."
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The chart was read as 0.62, but the text of the paper gives 0.60.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-009",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-010",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-011",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-012",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The reading of the chart states this value.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-013",
+      "label": "partial",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": null,
+        "detail": null
+       }
+      ],
+      "rationale": "The source exists, but it was not checked whether it supports this statement.",
+      "suggested_fix": null
+     }
+    ],
+    "sections": [
+     {
+      "heading": "Architectures",
+      "claim_ids": [
+       "cl-001",
+       "cl-002"
+      ]
+     },
+     {
+      "heading": "Training data",
+      "claim_ids": [
+       "cl-003",
+       "cl-004"
+      ]
+     },
+     {
+      "heading": "Reported results",
+      "claim_ids": [
+       "cl-005",
+       "cl-006",
+       "cl-007",
+       "cl-012"
+      ]
+     },
+     {
+      "heading": "Limitations",
+      "claim_ids": [
+       "cl-009",
+       "cl-010",
+       "cl-013"
+      ]
+     },
+     {
+      "heading": "Possible research gaps",
+      "claim_ids": [
+       "cl-011"
+      ]
+     }
+    ],
+    "tables": [
+     {
+      "title": "Models compared",
+      "columns": [
+       "Architecture",
+       "Training data",
+       "Test F1",
+       "F1, one case",
+       "Speed",
+       "Limitation"
+      ],
+      "rows": [
+       {
+        "subject": "SampleNet-A",
+        "paper_id": "SAMPLEA",
+        "cells": [
+         {
+          "text": "Frozen encoder, projection layer, decoder",
+          "claim_id": "cl-001",
+          "state": "value"
+         },
+         {
+          "text": "Placeholder-CXR",
+          "claim_id": "cl-003",
+          "state": "value"
+         },
+         {
+          "text": "0.50",
+          "claim_id": "cl-005",
+          "state": "value"
+         },
+         {
+          "text": "",
+          "claim_id": null,
+          "state": "not_reported"
+         },
+         {
+          "text": "not reported",
+          "claim_id": null,
+          "state": "not_reported"
+         },
+         {
+          "text": "One hospital",
+          "claim_id": "cl-009",
+          "state": "value"
+         }
+        ]
+       },
+       {
+        "subject": "SampleNet-B",
+        "paper_id": "SAMPLEB",
+        "cells": [
+         {
+          "text": "Retrieval, then decoder",
+          "claim_id": "cl-002",
+          "state": "value"
+         },
+         {
+          "text": "Placeholder-CXR, Example-Reports",
+          "claim_id": "cl-004",
+          "state": "value"
+         },
+         {
+          "text": "0.60",
+          "claim_id": "cl-006",
+          "state": "value"
+         },
+         {
+          "text": "0.57",
+          "claim_id": "cl-012",
+          "state": "value"
+         },
+         {
+          "text": "",
+          "claim_id": null,
+          "state": "not_supported"
+         },
+         {
+          "text": "No external validation",
+          "claim_id": "cl-010",
+          "state": "value"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "visuals": [
+     {
+      "element_id": "SAMPLEA-fig-1",
+      "claim_ids": [
+       "cl-001"
+      ]
+     },
+     {
+      "element_id": "SAMPLEB-fig-2",
+      "claim_ids": [
+       "cl-008"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev-336ed73e1d355803",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "SampleNet-A joins a vision transformer to a language decoder through a small projection layer. The image encoder is frozen, and only the projection layer and the decoder are trained.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p001-b005",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.3464,
+          "x1": 0.9008,
+          "y1": 0.3911
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEA-c0005"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-93748cb48f46c6c9",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "The model was trained on Placeholder-CXR, an invented collection of 12,345 image and report pairs.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p001-b006",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.4012,
+          "x1": 0.9008,
+          "y1": 0.4459
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEA-c0006"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-34d33feb53126029",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "On the Placeholder-CXR test split, SampleNet-A reached an F1 score of 0.50 and a BLEU-4 score of 0.10.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p001-b011",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.8134,
+          "x1": 0.9008,
+          "y1": 0.8581
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": "SAMPLEA-c0011"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-164117d4f05c1c1a",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "All images came from a single invented hospital, so the results may not hold elsewhere.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p002-b002",
+       "regions": [
+        {
+         "page": 2,
+         "page_label": "102",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.2515,
+          "x1": 0.9008,
+          "y1": 0.2962
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "3 Limitations"
+       ],
+       "chunk_id": "SAMPLEA-c0014"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-63f15395be006b74",
+      "paper_id": "SAMPLEA",
+      "kind": "table",
+      "quote": "Table 1. Invented results of SampleNet-A on the two Placeholder-CXR splits.\nSplit | Studies | F1 | BLEU-4\nValidation | 1,000 | 0.52 | 0.11\nTest | 2,000 | 0.50 | 0.10",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-tab-1",
+       "regions": [
+        {
+         "page": 2,
+         "page_label": "102",
+         "bbox": {
+          "x0": 0.1042,
+          "y0": 0.0937,
+          "x1": 0.8958,
+          "y1": 0.1696
+         }
+        }
+       ],
+       "label": "Table 1",
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": null
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-99cf60137a215aec",
+      "paper_id": "SAMPLEA",
+      "kind": "figure",
+      "quote": "Figure 1. Overview of SampleNet-A. The projection layer links the frozen image encoder to the decoder.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-fig-1",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.1042,
+          "y0": 0.4573,
+          "x1": 0.8958,
+          "y1": 0.6219
+         }
+        }
+       ],
+       "label": "Figure 1",
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": null
+      },
+      "interpretation": {
+       "element_id": "SAMPLEA-fig-1",
+       "model": "sample-vlm",
+       "prompt_sha": "000000000000",
+       "question": "How do the parts connect?",
+       "description": "Five boxes joined left to right by arrows: chest X-ray, frozen image encoder, projection layer, language decoder, report.",
+       "readings": [
+        {
+         "name": "Component 3",
+         "value": "Projection layer",
+         "unit": null,
+         "check": "matched",
+         "matched_element_id": "SAMPLEA-p001-b005"
+        }
+       ]
+      }
+     },
+     {
+      "evidence_id": "ev-60abcf80e288a000",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "SampleNet-B first retrieves five similar cases and then writes a report with those cases in its context.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p001-b005",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.3464,
+          "x1": 0.9008,
+          "y1": 0.3911
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEB-c0005"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-8cf83dd78b460224",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "We trained SampleNet-B on Placeholder-CXR and on Example-Reports, a second invented collection with 6,789 studies.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p001-b006",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.4012,
+          "x1": 0.9008,
+          "y1": 0.4459
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEB-c0006"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-f0e566019e2fcadd",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "SampleNet-B obtained an F1 score of 0.60 on the Placeholder-CXR test split.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p001-b009",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.5528,
+          "x1": 0.9008,
+          "y1": 0.5975
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": "SAMPLEB-c0009"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-9722283991090511",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "External validation was not performed.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p002-b000",
+       "regions": [
+        {
+         "page": 2,
+         "page_label": "2",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.0924,
+          "x1": 0.9008,
+          "y1": 0.1191
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "3 Limitations"
+       ],
+       "chunk_id": "SAMPLEB-c0012"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-09acf109e9e69bd3",
+      "paper_id": "SAMPLEB",
+      "kind": "figure",
+      "quote": "Figure 2. Invented F1 scores on Placeholder-CXR with and without retrieval.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-fig-2",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.1042,
+          "y0": 0.6089,
+          "x1": 0.8958,
+          "y1": 0.8241
+         }
+        }
+       ],
+       "label": "Figure 2",
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": null
+      },
+      "interpretation": {
+       "element_id": "SAMPLEB-fig-2",
+       "model": "sample-vlm",
+       "prompt_sha": "000000000000",
+       "question": "What F1 score does each bar show?",
+       "description": "Three bars that rise from left to right: no retrieval, one case, five cases.",
+       "readings": [
+        {
+         "name": "No retrieval",
+         "value": "0.55",
+         "unit": null,
+         "check": "matched",
+         "matched_element_id": "SAMPLEB-p001-b009"
+        },
+        {
+         "name": "1 case",
+         "value": "0.57",
+         "unit": null,
+         "check": "printed",
+         "matched_element_id": null
+        },
+        {
+         "name": "5 cases",
+         "value": "0.62",
+         "unit": null,
+         "check": "mismatched",
+         "matched_element_id": "SAMPLEB-p001-b009"
+        }
+       ]
+      }
+     },
+     {
+      "evidence_id": "ev-cf987996be83d2dd",
+      "paper_id": "SAMPLEC",
+      "kind": "text",
+      "quote": "Of the ten invented systems reviewed, two were tested on images from a hospital that had not supplied training data.",
+      "locator": {
+       "paper_id": "SAMPLEC",
+       "element_id": "SAMPLEC-p001-b003",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "55",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.2206,
+          "x1": 0.9008,
+          "y1": 0.2653
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Findings"
+       ],
+       "chunk_id": "SAMPLEC-c0003"
+      },
+      "interpretation": null
+     }
+    ],
+    "left_out": 1,
+    "notes": [
+     "Sample note: one part of the question was not searched, because the limit of searches was reached."
+    ],
+    "confidence": 0.769
+   },
+   "manifest": {
+    "experiment_id": "E6",
+    "config_hash": "sample",
+    "corpus_version": "sample",
+    "corpus_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "index_version": "sample",
+    "graph_version": "sample",
+    "llm": "sample-llm",
+    "vlm": "sample-vlm",
+    "text_embedding": "sample-embedding",
+    "reranker": "sample-reranker",
+    "visual_embedding": "sample-visual",
+    "prompt_hashes": {},
+    "code_version": "sample",
+    "visual_index_version": null,
+    "chunking": null,
+    "model_settings": {},
+    "seed": null
+   },
+   "usage": [
+    {
+     "call_id": "lc-1",
+     "role": "planner",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "planner",
+     "prompt_sha": "000000000000",
+     "input_tokens": 1000,
+     "cached_input_tokens": 0,
+     "output_tokens": 300,
+     "reasoning_tokens": 0,
+     "images": 0,
+     "latency_ms": 2000.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:00.500000Z"
+    },
+    {
+     "call_id": "lc-2",
+     "role": "multimodal",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "figure",
+     "prompt_sha": "000000000000",
+     "input_tokens": 1500,
+     "cached_input_tokens": 0,
+     "output_tokens": 200,
+     "reasoning_tokens": 0,
+     "images": 1,
+     "latency_ms": 3100.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:09.400000Z"
+    },
+    {
+     "call_id": "lc-3",
+     "role": "multimodal",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "figure",
+     "prompt_sha": "000000000000",
+     "input_tokens": 1500,
+     "cached_input_tokens": 0,
+     "output_tokens": 250,
+     "reasoning_tokens": 0,
+     "images": 1,
+     "latency_ms": 3300.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:15.300000Z"
+    },
+    {
+     "call_id": "lc-4",
+     "role": "synthesis",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "synthesis",
+     "prompt_sha": "000000000000",
+     "input_tokens": 7000,
+     "cached_input_tokens": 0,
+     "output_tokens": 1200,
+     "reasoning_tokens": 0,
+     "images": 0,
+     "latency_ms": 9000.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:16.800000Z"
+    },
+    {
+     "call_id": "lc-5",
+     "role": "verification",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "verification",
+     "prompt_sha": "000000000000",
+     "input_tokens": 6000,
+     "cached_input_tokens": 0,
+     "output_tokens": 900,
+     "reasoning_tokens": 0,
+     "images": 0,
+     "latency_ms": 7000.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:20.700000Z"
+    }
+   ],
+   "tool_calls": [
+    {
+     "call_id": "tc-1",
+     "role": "evidence",
+     "tool": "search_passages",
+     "arguments": {
+      "query": "model architecture encoder decoder",
+      "top_k": 10
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 210.0,
+     "started_at": "2026-01-01T09:00:03.700000Z"
+    },
+    {
+     "call_id": "tc-2",
+     "role": "evidence",
+     "tool": "resolve_entity",
+     "arguments": {
+      "name": "Placeholder-CXR"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 40.0,
+     "started_at": "2026-01-01T09:00:04.300000Z"
+    },
+    {
+     "call_id": "tc-3",
+     "role": "evidence",
+     "tool": "query_graph",
+     "arguments": {
+      "kind": "models_on_dataset",
+      "entity_ids": [
+       "dataset:placeholder-cxr"
+      ]
+     },
+     "ok": false,
+     "error_code": "timeout",
+     "attempts": 1,
+     "latency_ms": 45000.0,
+     "started_at": "2026-01-01T09:00:04.900000Z"
+    },
+    {
+     "call_id": "tc-4",
+     "role": "evidence",
+     "tool": "query_graph",
+     "arguments": {
+      "kind": "models_on_dataset",
+      "entity_ids": [
+       "dataset:placeholder-cxr"
+      ]
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 2,
+     "latency_ms": 95.0,
+     "started_at": "2026-01-01T09:00:06.700000Z"
+    },
+    {
+     "call_id": "tc-5",
+     "role": "multimodal",
+     "tool": "get_visual",
+     "arguments": {
+      "element_id": "SAMPLEA-fig-1"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 60.0,
+     "started_at": "2026-01-01T09:00:08.800000Z"
+    },
+    {
+     "call_id": "tc-6",
+     "role": "evidence",
+     "tool": "search_passages",
+     "arguments": {
+      "query": "F1 score test split",
+      "top_k": 10
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 190.0,
+     "started_at": "2026-01-01T09:00:12Z"
+    },
+    {
+     "call_id": "tc-7",
+     "role": "evidence",
+     "tool": "search_passages",
+     "arguments": {
+      "query": "limitations external validation",
+      "top_k": 10
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 200.0,
+     "started_at": "2026-01-01T09:00:12.600000Z"
+    },
+    {
+     "call_id": "tc-8",
+     "role": "multimodal",
+     "tool": "get_visual",
+     "arguments": {
+      "element_id": "SAMPLEB-fig-2"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 55.0,
+     "started_at": "2026-01-01T09:00:14.700000Z"
+    },
+    {
+     "call_id": "tc-9",
+     "role": "verification",
+     "tool": "check_quote",
+     "arguments": {
+      "evidence_id": "ev-34d33feb53126029"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 12.0,
+     "started_at": "2026-01-01T09:00:19.500000Z"
+    },
+    {
+     "call_id": "tc-10",
+     "role": "verification",
+     "tool": "check_quote",
+     "arguments": {
+      "evidence_id": "ev-f0e566019e2fcadd"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 12.0,
+     "started_at": "2026-01-01T09:00:20.100000Z"
+    }
+   ],
+   "errors": [
+    {
+     "node": "gather_evidence",
+     "code": "timeout",
+     "message": "The graph query timed out.",
+     "recovered": true,
+     "at": "2026-01-01T09:00:09Z"
+    }
+   ],
+   "draft_version": 1,
+   "first_draft": null,
+   "first_verification": null,
+   "verification": null,
+   "evidence_shown": [],
+   "shared_draft_id": null
+  },
+  {
+   "run_id": "sample-answered",
+   "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+   "experiment_id": "E6",
+   "status": "completed",
+   "created_at": "2026-01-01T12:00:00Z",
+   "finished_at": "2026-01-01T12:00:23.300000Z",
+   "totals": {
+    "llm_calls": 5,
+    "tool_calls": 10,
+    "input_tokens": 17000,
+    "output_tokens": 2850,
+    "cost_usd": 0.005,
+    "latency_ms": 23300.0
+   },
+   "answer_status": "answered",
+   "plan": {
+    "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+    "sub_questions": [
+     {
+      "sub_question_id": "sq-01",
+      "text": "Which architecture does each model use?",
+      "needs": [
+       "text",
+       "figure"
+      ],
+      "search_queries": [
+       "model architecture encoder decoder"
+      ],
+      "entity_names": [
+       "SampleNet-A",
+       "SampleNet-B"
+      ],
+      "paper_ids": null,
+      "depends_on": []
+     },
+     {
+      "sub_question_id": "sq-02",
+      "text": "Which datasets were used for training?",
+      "needs": [
+       "text",
+       "graph"
+      ],
+      "search_queries": [
+       "trained on dataset"
+      ],
+      "entity_names": [
+       "Placeholder-CXR"
+      ],
+      "paper_ids": null,
+      "depends_on": []
+     },
+     {
+      "sub_question_id": "sq-03",
+      "text": "What results and limitations are reported?",
+      "needs": [
+       "text",
+       "table"
+      ],
+      "search_queries": [
+       "F1 score test split",
+       "limitations external validation"
+      ],
+      "entity_names": [],
+      "paper_ids": null,
+      "depends_on": [
+       "sq-02"
+      ]
+     }
+    ],
+    "comparison_columns": [
+     "Architecture",
+     "Training data",
+     "Test F1",
+     "F1, one case",
+     "Speed",
+     "Limitation"
+    ],
+    "rationale": "The question asks for four properties of each model. Results need tables, and the architectures are drawn in figures."
+   },
+   "report": {
+    "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+    "status": "answered",
+    "abstention_reason": null,
+    "claims": [
+     {
+      "claim_id": "cl-001",
+      "kind": "fact",
+      "text": "SampleNet-A connects a frozen vision transformer to a language decoder through a projection layer.",
+      "evidence_ids": [
+       "ev-336ed73e1d355803",
+       "ev-99cf60137a215aec"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-002",
+      "kind": "fact",
+      "text": "SampleNet-B retrieves five similar cases before it writes a report.",
+      "evidence_ids": [
+       "ev-60abcf80e288a000"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-003",
+      "kind": "fact",
+      "text": "SampleNet-A was trained on Placeholder-CXR, which holds 12,345 image and report pairs.",
+      "evidence_ids": [
+       "ev-93748cb48f46c6c9"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-004",
+      "kind": "fact",
+      "text": "SampleNet-B was trained on Placeholder-CXR and Example-Reports.",
+      "evidence_ids": [
+       "ev-8cf83dd78b460224"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-005",
+      "kind": "number",
+      "text": "SampleNet-A reached an F1 score of 0.50 on the Placeholder-CXR test split.",
+      "evidence_ids": [
+       "ev-34d33feb53126029",
+       "ev-63f15395be006b74"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-006",
+      "kind": "number",
+      "text": "SampleNet-B reached an F1 score of 0.60 on the same split.",
+      "evidence_ids": [
+       "ev-f0e566019e2fcadd"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-007",
+      "kind": "comparison",
+      "text": "SampleNet-B scored higher than SampleNet-A because it retrieves similar cases.",
+      "evidence_ids": [
+       "ev-34d33feb53126029",
+       "ev-f0e566019e2fcadd"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-008",
+      "kind": "visual",
+      "text": "In the bar chart, the F1 score rises as more cases are retrieved, to 0.62 with five cases.",
+      "evidence_ids": [
+       "ev-09acf109e9e69bd3"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-009",
+      "kind": "limitation",
+      "text": "SampleNet-A was developed on images from a single hospital.",
+      "evidence_ids": [
+       "ev-164117d4f05c1c1a"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-010",
+      "kind": "limitation",
+      "text": "SampleNet-B was not validated on outside data.",
+      "evidence_ids": [
+       "ev-9722283991090511"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-011",
+      "kind": "gap",
+      "text": "Neither model appears to have been tested at a hospital that did not supply training data, and testing at outside hospitals may be uncommon in this field.",
+      "evidence_ids": [
+       "ev-164117d4f05c1c1a",
+       "ev-9722283991090511",
+       "ev-cf987996be83d2dd"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-012",
+      "kind": "visual",
+      "text": "With one retrieved case, SampleNet-B reached an F1 score of 0.57.",
+      "evidence_ids": [
+       "ev-09acf109e9e69bd3"
+      ],
+      "unconfirmed_reading": true
+     },
+     {
+      "claim_id": "cl-013",
+      "kind": "limitation",
+      "text": "Retrieval made SampleNet-B slower by 1.5 seconds for each report.",
+      "evidence_ids": [
+       "ev-9722283991090511"
+      ],
+      "unconfirmed_reading": false
+     }
+    ],
+    "verdicts": [
+     {
+      "claim_id": "cl-001",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-002",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-003",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-004",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-005",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-006",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-007",
+      "label": "partial",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": false,
+        "detail": "The cause is not stated in either passage."
+       }
+      ],
+      "rationale": "The scores support the ranking. The passages do not compare the two models, so the cause is not shown.",
+      "suggested_fix": "SampleNet-B reported a higher F1 score than SampleNet-A on the same split."
+     },
+     {
+      "claim_id": "cl-008",
+      "label": "contradicted",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": false,
+        "detail": "0.62 is not in the printed text; the paper states 0.60."
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The chart was read as 0.62, but the text of the paper gives 0.60.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-009",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-010",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-011",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-012",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The reading of the chart states this value.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-013",
+      "label": "partial",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": null,
+        "detail": null
+       }
+      ],
+      "rationale": "The source exists, but it was not checked whether it supports this statement.",
+      "suggested_fix": null
+     }
+    ],
+    "sections": [
+     {
+      "heading": "Architectures",
+      "claim_ids": [
+       "cl-001",
+       "cl-002"
+      ]
+     },
+     {
+      "heading": "Training data",
+      "claim_ids": [
+       "cl-003",
+       "cl-004"
+      ]
+     },
+     {
+      "heading": "Reported results",
+      "claim_ids": [
+       "cl-005",
+       "cl-006",
+       "cl-007",
+       "cl-012"
+      ]
+     },
+     {
+      "heading": "Limitations",
+      "claim_ids": [
+       "cl-009",
+       "cl-010",
+       "cl-013"
+      ]
+     },
+     {
+      "heading": "Possible research gaps",
+      "claim_ids": [
+       "cl-011"
+      ]
+     }
+    ],
+    "tables": [
+     {
+      "title": "Models compared",
+      "columns": [
+       "Architecture",
+       "Training data",
+       "Test F1",
+       "F1, one case",
+       "Speed",
+       "Limitation"
+      ],
+      "rows": [
+       {
+        "subject": "SampleNet-A",
+        "paper_id": "SAMPLEA",
+        "cells": [
+         {
+          "text": "Frozen encoder, projection layer, decoder",
+          "claim_id": "cl-001",
+          "state": "value"
+         },
+         {
+          "text": "Placeholder-CXR",
+          "claim_id": "cl-003",
+          "state": "value"
+         },
+         {
+          "text": "0.50",
+          "claim_id": "cl-005",
+          "state": "value"
+         },
+         {
+          "text": "",
+          "claim_id": null,
+          "state": "not_reported"
+         },
+         {
+          "text": "not reported",
+          "claim_id": null,
+          "state": "not_reported"
+         },
+         {
+          "text": "One hospital",
+          "claim_id": "cl-009",
+          "state": "value"
+         }
+        ]
+       },
+       {
+        "subject": "SampleNet-B",
+        "paper_id": "SAMPLEB",
+        "cells": [
+         {
+          "text": "Retrieval, then decoder",
+          "claim_id": "cl-002",
+          "state": "value"
+         },
+         {
+          "text": "Placeholder-CXR, Example-Reports",
+          "claim_id": "cl-004",
+          "state": "value"
+         },
+         {
+          "text": "0.60",
+          "claim_id": "cl-006",
+          "state": "value"
+         },
+         {
+          "text": "0.57",
+          "claim_id": "cl-012",
+          "state": "value"
+         },
+         {
+          "text": "",
+          "claim_id": null,
+          "state": "not_supported"
+         },
+         {
+          "text": "No external validation",
+          "claim_id": "cl-010",
+          "state": "value"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "visuals": [
+     {
+      "element_id": "SAMPLEA-fig-1",
+      "claim_ids": [
+       "cl-001"
+      ]
+     },
+     {
+      "element_id": "SAMPLEB-fig-2",
+      "claim_ids": [
+       "cl-008"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev-336ed73e1d355803",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "SampleNet-A joins a vision transformer to a language decoder through a small projection layer. The image encoder is frozen, and only the projection layer and the decoder are trained.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p001-b005",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.3464,
+          "x1": 0.9008,
+          "y1": 0.3911
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEA-c0005"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-93748cb48f46c6c9",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "The model was trained on Placeholder-CXR, an invented collection of 12,345 image and report pairs.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p001-b006",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.4012,
+          "x1": 0.9008,
+          "y1": 0.4459
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEA-c0006"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-34d33feb53126029",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "On the Placeholder-CXR test split, SampleNet-A reached an F1 score of 0.50 and a BLEU-4 score of 0.10.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p001-b011",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.8134,
+          "x1": 0.9008,
+          "y1": 0.8581
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": "SAMPLEA-c0011"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-164117d4f05c1c1a",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "All images came from a single invented hospital, so the results may not hold elsewhere.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p002-b002",
+       "regions": [
+        {
+         "page": 2,
+         "page_label": "102",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.2515,
+          "x1": 0.9008,
+          "y1": 0.2962
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "3 Limitations"
+       ],
+       "chunk_id": "SAMPLEA-c0014"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-63f15395be006b74",
+      "paper_id": "SAMPLEA",
+      "kind": "table",
+      "quote": "Table 1. Invented results of SampleNet-A on the two Placeholder-CXR splits.\nSplit | Studies | F1 | BLEU-4\nValidation | 1,000 | 0.52 | 0.11\nTest | 2,000 | 0.50 | 0.10",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-tab-1",
+       "regions": [
+        {
+         "page": 2,
+         "page_label": "102",
+         "bbox": {
+          "x0": 0.1042,
+          "y0": 0.0937,
+          "x1": 0.8958,
+          "y1": 0.1696
+         }
+        }
+       ],
+       "label": "Table 1",
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": null
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-99cf60137a215aec",
+      "paper_id": "SAMPLEA",
+      "kind": "figure",
+      "quote": "Figure 1. Overview of SampleNet-A. The projection layer links the frozen image encoder to the decoder.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-fig-1",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.1042,
+          "y0": 0.4573,
+          "x1": 0.8958,
+          "y1": 0.6219
+         }
+        }
+       ],
+       "label": "Figure 1",
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": null
+      },
+      "interpretation": {
+       "element_id": "SAMPLEA-fig-1",
+       "model": "sample-vlm",
+       "prompt_sha": "000000000000",
+       "question": "How do the parts connect?",
+       "description": "Five boxes joined left to right by arrows: chest X-ray, frozen image encoder, projection layer, language decoder, report.",
+       "readings": [
+        {
+         "name": "Component 3",
+         "value": "Projection layer",
+         "unit": null,
+         "check": "matched",
+         "matched_element_id": "SAMPLEA-p001-b005"
+        }
+       ]
+      }
+     },
+     {
+      "evidence_id": "ev-60abcf80e288a000",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "SampleNet-B first retrieves five similar cases and then writes a report with those cases in its context.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p001-b005",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.3464,
+          "x1": 0.9008,
+          "y1": 0.3911
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEB-c0005"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-8cf83dd78b460224",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "We trained SampleNet-B on Placeholder-CXR and on Example-Reports, a second invented collection with 6,789 studies.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p001-b006",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.4012,
+          "x1": 0.9008,
+          "y1": 0.4459
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEB-c0006"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-f0e566019e2fcadd",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "SampleNet-B obtained an F1 score of 0.60 on the Placeholder-CXR test split.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p001-b009",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.5528,
+          "x1": 0.9008,
+          "y1": 0.5975
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": "SAMPLEB-c0009"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-9722283991090511",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "External validation was not performed.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p002-b000",
+       "regions": [
+        {
+         "page": 2,
+         "page_label": "2",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.0924,
+          "x1": 0.9008,
+          "y1": 0.1191
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "3 Limitations"
+       ],
+       "chunk_id": "SAMPLEB-c0012"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-09acf109e9e69bd3",
+      "paper_id": "SAMPLEB",
+      "kind": "figure",
+      "quote": "Figure 2. Invented F1 scores on Placeholder-CXR with and without retrieval.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-fig-2",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.1042,
+          "y0": 0.6089,
+          "x1": 0.8958,
+          "y1": 0.8241
+         }
+        }
+       ],
+       "label": "Figure 2",
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": null
+      },
+      "interpretation": {
+       "element_id": "SAMPLEB-fig-2",
+       "model": "sample-vlm",
+       "prompt_sha": "000000000000",
+       "question": "What F1 score does each bar show?",
+       "description": "Three bars that rise from left to right: no retrieval, one case, five cases.",
+       "readings": [
+        {
+         "name": "No retrieval",
+         "value": "0.55",
+         "unit": null,
+         "check": "matched",
+         "matched_element_id": "SAMPLEB-p001-b009"
+        },
+        {
+         "name": "1 case",
+         "value": "0.57",
+         "unit": null,
+         "check": "printed",
+         "matched_element_id": null
+        },
+        {
+         "name": "5 cases",
+         "value": "0.62",
+         "unit": null,
+         "check": "mismatched",
+         "matched_element_id": "SAMPLEB-p001-b009"
+        }
+       ]
+      }
+     },
+     {
+      "evidence_id": "ev-cf987996be83d2dd",
+      "paper_id": "SAMPLEC",
+      "kind": "text",
+      "quote": "Of the ten invented systems reviewed, two were tested on images from a hospital that had not supplied training data.",
+      "locator": {
+       "paper_id": "SAMPLEC",
+       "element_id": "SAMPLEC-p001-b003",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "55",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.2206,
+          "x1": 0.9008,
+          "y1": 0.2653
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Findings"
+       ],
+       "chunk_id": "SAMPLEC-c0003"
+      },
+      "interpretation": null
+     }
+    ],
+    "left_out": 1,
+    "notes": [
+     "Sample note: one part of the question was not searched, because the limit of searches was reached."
+    ],
+    "confidence": 0.769
+   },
+   "manifest": {
+    "experiment_id": "E6",
+    "config_hash": "sample",
+    "corpus_version": "sample",
+    "corpus_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "index_version": "sample",
+    "graph_version": "sample",
+    "llm": "sample-llm",
+    "vlm": "sample-vlm",
+    "text_embedding": "sample-embedding",
+    "reranker": "sample-reranker",
+    "visual_embedding": "sample-visual",
+    "prompt_hashes": {},
+    "code_version": "sample",
+    "visual_index_version": null,
+    "chunking": null,
+    "model_settings": {},
+    "seed": null
+   },
+   "usage": [
+    {
+     "call_id": "lc-1",
+     "role": "planner",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "planner",
+     "prompt_sha": "000000000000",
+     "input_tokens": 1000,
+     "cached_input_tokens": 0,
+     "output_tokens": 300,
+     "reasoning_tokens": 0,
+     "images": 0,
+     "latency_ms": 2000.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:00.500000Z"
+    },
+    {
+     "call_id": "lc-2",
+     "role": "multimodal",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "figure",
+     "prompt_sha": "000000000000",
+     "input_tokens": 1500,
+     "cached_input_tokens": 0,
+     "output_tokens": 200,
+     "reasoning_tokens": 0,
+     "images": 1,
+     "latency_ms": 3100.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:09.400000Z"
+    },
+    {
+     "call_id": "lc-3",
+     "role": "multimodal",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "figure",
+     "prompt_sha": "000000000000",
+     "input_tokens": 1500,
+     "cached_input_tokens": 0,
+     "output_tokens": 250,
+     "reasoning_tokens": 0,
+     "images": 1,
+     "latency_ms": 3300.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:15.300000Z"
+    },
+    {
+     "call_id": "lc-4",
+     "role": "synthesis",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "synthesis",
+     "prompt_sha": "000000000000",
+     "input_tokens": 7000,
+     "cached_input_tokens": 0,
+     "output_tokens": 1200,
+     "reasoning_tokens": 0,
+     "images": 0,
+     "latency_ms": 9000.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:16.800000Z"
+    },
+    {
+     "call_id": "lc-5",
+     "role": "verification",
+     "requested_model": "sample-llm",
+     "served_model": "sample-llm",
+     "system_fingerprint": null,
+     "prompt_name": "verification",
+     "prompt_sha": "000000000000",
+     "input_tokens": 6000,
+     "cached_input_tokens": 0,
+     "output_tokens": 900,
+     "reasoning_tokens": 0,
+     "images": 0,
+     "latency_ms": 7000.0,
+     "cost_usd": 0.001,
+     "attempts": 1,
+     "started_at": "2026-01-01T09:00:20.700000Z"
+    }
+   ],
+   "tool_calls": [
+    {
+     "call_id": "tc-1",
+     "role": "evidence",
+     "tool": "search_passages",
+     "arguments": {
+      "query": "model architecture encoder decoder",
+      "top_k": 10
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 210.0,
+     "started_at": "2026-01-01T09:00:03.700000Z"
+    },
+    {
+     "call_id": "tc-2",
+     "role": "evidence",
+     "tool": "resolve_entity",
+     "arguments": {
+      "name": "Placeholder-CXR"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 40.0,
+     "started_at": "2026-01-01T09:00:04.300000Z"
+    },
+    {
+     "call_id": "tc-3",
+     "role": "evidence",
+     "tool": "query_graph",
+     "arguments": {
+      "kind": "models_on_dataset",
+      "entity_ids": [
+       "dataset:placeholder-cxr"
+      ]
+     },
+     "ok": false,
+     "error_code": "timeout",
+     "attempts": 1,
+     "latency_ms": 45000.0,
+     "started_at": "2026-01-01T09:00:04.900000Z"
+    },
+    {
+     "call_id": "tc-4",
+     "role": "evidence",
+     "tool": "query_graph",
+     "arguments": {
+      "kind": "models_on_dataset",
+      "entity_ids": [
+       "dataset:placeholder-cxr"
+      ]
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 2,
+     "latency_ms": 95.0,
+     "started_at": "2026-01-01T09:00:06.700000Z"
+    },
+    {
+     "call_id": "tc-5",
+     "role": "multimodal",
+     "tool": "get_visual",
+     "arguments": {
+      "element_id": "SAMPLEA-fig-1"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 60.0,
+     "started_at": "2026-01-01T09:00:08.800000Z"
+    },
+    {
+     "call_id": "tc-6",
+     "role": "evidence",
+     "tool": "search_passages",
+     "arguments": {
+      "query": "F1 score test split",
+      "top_k": 10
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 190.0,
+     "started_at": "2026-01-01T09:00:12Z"
+    },
+    {
+     "call_id": "tc-7",
+     "role": "evidence",
+     "tool": "search_passages",
+     "arguments": {
+      "query": "limitations external validation",
+      "top_k": 10
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 200.0,
+     "started_at": "2026-01-01T09:00:12.600000Z"
+    },
+    {
+     "call_id": "tc-8",
+     "role": "multimodal",
+     "tool": "get_visual",
+     "arguments": {
+      "element_id": "SAMPLEB-fig-2"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 55.0,
+     "started_at": "2026-01-01T09:00:14.700000Z"
+    },
+    {
+     "call_id": "tc-9",
+     "role": "verification",
+     "tool": "check_quote",
+     "arguments": {
+      "evidence_id": "ev-34d33feb53126029"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 12.0,
+     "started_at": "2026-01-01T09:00:19.500000Z"
+    },
+    {
+     "call_id": "tc-10",
+     "role": "verification",
+     "tool": "check_quote",
+     "arguments": {
+      "evidence_id": "ev-f0e566019e2fcadd"
+     },
+     "ok": true,
+     "error_code": null,
+     "attempts": 1,
+     "latency_ms": 12.0,
+     "started_at": "2026-01-01T09:00:20.100000Z"
+    }
+   ],
+   "errors": [
+    {
+     "node": "gather_evidence",
+     "code": "timeout",
+     "message": "The graph query timed out.",
+     "recovered": true,
+     "at": "2026-01-01T09:00:09Z"
+    }
+   ],
+   "draft_version": 1,
+   "first_draft": null,
+   "first_verification": null,
+   "verification": null,
+   "evidence_shown": [],
+   "shared_draft_id": null
+  },
+  {
+   "run_id": "sample-abstained",
+   "question": "Which sample model works best on paediatric images?",
+   "experiment_id": "E6",
+   "status": "completed",
+   "created_at": "2026-01-01T11:00:00Z",
+   "finished_at": "2026-01-01T11:00:23.300000Z",
+   "totals": {
+    "llm_calls": 2,
+    "tool_calls": 6,
+    "input_tokens": 4000,
+    "output_tokens": 300,
+    "cost_usd": 0.002,
+    "latency_ms": 9000.0
+   },
+   "answer_status": "abstained",
+   "plan": null,
+   "report": {
+    "question": "Which sample model works best on paediatric images?",
+    "status": "abstained",
+    "abstention_reason": "None of the papers reports results for children. The three sample papers do not mention paediatric images.",
+    "claims": [],
+    "verdicts": [],
+    "sections": [],
+    "tables": [],
+    "visuals": [],
+    "evidence": [],
+    "left_out": 0,
+    "notes": [],
+    "confidence": null
+   },
+   "manifest": {
+    "experiment_id": "E6",
+    "config_hash": "sample",
+    "corpus_version": "sample",
+    "corpus_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "index_version": "sample",
+    "graph_version": "sample",
+    "llm": "sample-llm",
+    "vlm": "sample-vlm",
+    "text_embedding": "sample-embedding",
+    "reranker": "sample-reranker",
+    "visual_embedding": "sample-visual",
+    "prompt_hashes": {},
+    "code_version": "sample",
+    "visual_index_version": null,
+    "chunking": null,
+    "model_settings": {},
+    "seed": null
+   },
+   "usage": [],
+   "tool_calls": [],
+   "errors": [],
+   "draft_version": 1,
+   "first_draft": null,
+   "first_verification": null,
+   "verification": null,
+   "evidence_shown": [],
+   "shared_draft_id": null
+  },
+  {
+   "run_id": "sample-baseline",
+   "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+   "experiment_id": "E0",
+   "status": "completed",
+   "created_at": "2026-01-01T10:00:00Z",
+   "finished_at": "2026-01-01T10:00:23.300000Z",
+   "totals": {
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 200,
+    "output_tokens": 150,
+    "cost_usd": 0.001,
+    "latency_ms": 3000.0
+   },
+   "answer_status": "answered",
+   "plan": null,
+   "report": {
+    "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+    "status": "answered",
+    "abstention_reason": null,
+    "claims": [
+     {
+      "claim_id": "cl-001",
+      "kind": "fact",
+      "text": "Sample models usually combine an image encoder with a language decoder.",
+      "evidence_ids": [],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-002",
+      "kind": "limitation",
+      "text": "Many sample models are tested on data from a small number of hospitals.",
+      "evidence_ids": [],
+      "unconfirmed_reading": false
+     }
+    ],
+    "verdicts": [],
+    "sections": [
+     {
+      "heading": "Answer",
+      "claim_ids": [
+       "cl-001",
+       "cl-002"
+      ]
+     }
+    ],
+    "tables": [],
+    "visuals": [],
+    "evidence": [],
+    "left_out": 0,
+    "notes": [],
+    "confidence": null
+   },
+   "manifest": {
+    "experiment_id": "E0",
+    "config_hash": "sample",
+    "corpus_version": "sample",
+    "corpus_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "index_version": "sample",
+    "graph_version": "sample",
+    "llm": "sample-llm",
+    "vlm": "sample-vlm",
+    "text_embedding": "sample-embedding",
+    "reranker": "sample-reranker",
+    "visual_embedding": "sample-visual",
+    "prompt_hashes": {},
+    "code_version": "sample",
+    "visual_index_version": null,
+    "chunking": null,
+    "model_settings": {},
+    "seed": null
+   },
+   "usage": [],
+   "tool_calls": [],
+   "errors": [],
+   "draft_version": 1,
+   "first_draft": null,
+   "first_verification": null,
+   "verification": null,
+   "evidence_shown": [],
+   "shared_draft_id": null
+  },
+  {
+   "run_id": "sample-failed",
+   "question": "A sample run that stopped before it had an answer",
+   "experiment_id": "E6",
+   "status": "failed",
+   "created_at": "2026-01-01T09:00:00Z",
+   "finished_at": "2026-01-01T09:00:23.300000Z",
+   "totals": {
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 1000,
+    "output_tokens": 300,
+    "cost_usd": null,
+    "latency_ms": 4000.0
+   },
+   "answer_status": null,
+   "plan": null,
+   "report": null,
+   "manifest": {
+    "experiment_id": "E6",
+    "config_hash": "sample",
+    "corpus_version": "sample",
+    "corpus_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "index_version": "sample",
+    "graph_version": "sample",
+    "llm": "sample-llm",
+    "vlm": "sample-vlm",
+    "text_embedding": "sample-embedding",
+    "reranker": "sample-reranker",
+    "visual_embedding": "sample-visual",
+    "prompt_hashes": {},
+    "code_version": "sample",
+    "visual_index_version": null,
+    "chunking": null,
+    "model_settings": {},
+    "seed": null
+   },
+   "usage": [],
+   "tool_calls": [],
+   "errors": [
+    {
+     "node": "gather_evidence",
+     "code": "qdrant_unavailable",
+     "message": "The passage index did not answer after 3 attempts.",
+     "recovered": false,
+     "at": "2026-01-01T09:00:00Z"
+    }
+   ],
+   "draft_version": 0,
+   "first_draft": null,
+   "first_verification": null,
+   "verification": null,
+   "evidence_shown": [],
+   "shared_draft_id": null
+  }
+ ],
+ "script": [
+  {
+   "seq": 1,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:00.200000Z",
+   "type": "status",
+   "status": "running"
+  },
+  {
+   "seq": 2,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:00.500000Z",
+   "type": "step",
+   "role": "planner",
+   "node": "plan",
+   "state": "started",
+   "sub_question_id": null,
+   "message": ""
+  },
+  {
+   "seq": 3,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:02.100000Z",
+   "type": "plan",
+   "plan": {
+    "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+    "sub_questions": [
+     {
+      "sub_question_id": "sq-01",
+      "text": "Which architecture does each model use?",
+      "needs": [
+       "text",
+       "figure"
+      ],
+      "search_queries": [
+       "model architecture encoder decoder"
+      ],
+      "entity_names": [
+       "SampleNet-A",
+       "SampleNet-B"
+      ],
+      "paper_ids": null,
+      "depends_on": []
+     },
+     {
+      "sub_question_id": "sq-02",
+      "text": "Which datasets were used for training?",
+      "needs": [
+       "text",
+       "graph"
+      ],
+      "search_queries": [
+       "trained on dataset"
+      ],
+      "entity_names": [
+       "Placeholder-CXR"
+      ],
+      "paper_ids": null,
+      "depends_on": []
+     },
+     {
+      "sub_question_id": "sq-03",
+      "text": "What results and limitations are reported?",
+      "needs": [
+       "text",
+       "table"
+      ],
+      "search_queries": [
+       "F1 score test split",
+       "limitations external validation"
+      ],
+      "entity_names": [],
+      "paper_ids": null,
+      "depends_on": [
+       "sq-02"
+      ]
+     }
+    ],
+    "comparison_columns": [
+     "Architecture",
+     "Training data",
+     "Test F1",
+     "F1, one case",
+     "Speed",
+     "Limitation"
+    ],
+    "rationale": "The question asks for four properties of each model. Results need tables, and the architectures are drawn in figures."
+   }
+  },
+  {
+   "seq": 4,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:03.300000Z",
+   "type": "step",
+   "role": "planner",
+   "node": "plan",
+   "state": "finished",
+   "sub_question_id": null,
+   "message": "Split the question into 3 parts"
+  },
+  {
+   "seq": 5,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:03.500000Z",
+   "type": "step",
+   "role": "evidence",
+   "node": "gather_evidence",
+   "state": "started",
+   "sub_question_id": "sq-01",
+   "message": ""
+  },
+  {
+   "seq": 6,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:03.700000Z",
+   "type": "step",
+   "role": "evidence",
+   "node": "gather_evidence",
+   "state": "started",
+   "sub_question_id": "sq-02",
+   "message": ""
+  },
+  {
+   "seq": 7,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:04.300000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-1",
+    "role": "evidence",
+    "tool": "search_passages",
+    "arguments": {
+     "query": "model architecture encoder decoder",
+     "top_k": 10
+    },
+    "ok": true,
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 210.0,
+    "started_at": "2026-01-01T09:00:03.700000Z"
+   }
+  },
+  {
+   "seq": 8,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:04.900000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-2",
+    "role": "evidence",
+    "tool": "resolve_entity",
+    "arguments": {
+     "name": "Placeholder-CXR"
+    },
+    "ok": true,
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 40.0,
+    "started_at": "2026-01-01T09:00:04.300000Z"
+   }
+  },
+  {
+   "seq": 9,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:05.500000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-3",
+    "role": "evidence",
+    "tool": "query_graph",
+    "arguments": {
+     "kind": "models_on_dataset",
+     "entity_ids": [
+      "dataset:placeholder-cxr"
+     ]
+    },
+    "ok": false,
+    "error_code": "timeout",
+    "attempts": 1,
+    "latency_ms": 45000.0,
+    "started_at": "2026-01-01T09:00:04.900000Z"
+   }
+  },
+  {
+   "seq": 10,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:06.700000Z",
+   "type": "step",
+   "role": "evidence",
+   "node": "gather_evidence",
+   "state": "retrying",
+   "sub_question_id": "sq-02",
+   "message": "The graph query timed out"
+  },
+  {
+   "seq": 11,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:07.300000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-4",
+    "role": "evidence",
+    "tool": "query_graph",
+    "arguments": {
+     "kind": "models_on_dataset",
+     "entity_ids": [
+      "dataset:placeholder-cxr"
+     ]
+    },
+    "ok": true,
+    "error_code": null,
+    "attempts": 2,
+    "latency_ms": 95.0,
+    "started_at": "2026-01-01T09:00:06.700000Z"
+   }
+  },
+  {
+   "seq": 12,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:08.500000Z",
+   "type": "step",
+   "role": "evidence",
+   "node": "gather_evidence",
+   "state": "finished",
+   "sub_question_id": "sq-01",
+   "message": "Found 4 passages and 1 figure"
+  },
+  {
+   "seq": 13,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:08.800000Z",
+   "type": "step",
+   "role": "multimodal",
+   "node": "read_visuals",
+   "state": "started",
+   "sub_question_id": "sq-01",
+   "message": ""
+  },
+  {
+   "seq": 14,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:09.400000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-5",
+    "role": "multimodal",
+    "tool": "get_visual",
+    "arguments": {
+     "element_id": "SAMPLEA-fig-1"
+    },
+    "ok": true,
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 60.0,
+    "started_at": "2026-01-01T09:00:08.800000Z"
+   }
+  },
+  {
+   "seq": 15,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:10.600000Z",
+   "type": "step",
+   "role": "multimodal",
+   "node": "read_visuals",
+   "state": "finished",
+   "sub_question_id": "sq-01",
+   "message": "Read 1 figure"
+  },
+  {
+   "seq": 16,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:11.800000Z",
+   "type": "step",
+   "role": "evidence",
+   "node": "gather_evidence",
+   "state": "finished",
+   "sub_question_id": "sq-02",
+   "message": "Found 3 passages and 2 graph links"
+  },
+  {
+   "seq": 17,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:12Z",
+   "type": "step",
+   "role": "evidence",
+   "node": "gather_evidence",
+   "state": "started",
+   "sub_question_id": "sq-03",
+   "message": ""
+  },
+  {
+   "seq": 18,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:12.600000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-6",
+    "role": "evidence",
+    "tool": "search_passages",
+    "arguments": {
+     "query": "F1 score test split",
+     "top_k": 10
+    },
+    "ok": true,
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 190.0,
+    "started_at": "2026-01-01T09:00:12Z"
+   }
+  },
+  {
+   "seq": 19,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:13.200000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-7",
+    "role": "evidence",
+    "tool": "search_passages",
+    "arguments": {
+     "query": "limitations external validation",
+     "top_k": 10
+    },
+    "ok": true,
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 200.0,
+    "started_at": "2026-01-01T09:00:12.600000Z"
+   }
+  },
+  {
+   "seq": 20,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:14.400000Z",
+   "type": "step",
+   "role": "evidence",
+   "node": "gather_evidence",
+   "state": "finished",
+   "sub_question_id": "sq-03",
+   "message": "Found 5 passages and 1 table"
+  },
+  {
+   "seq": 21,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:14.700000Z",
+   "type": "step",
+   "role": "multimodal",
+   "node": "read_visuals",
+   "state": "started",
+   "sub_question_id": "sq-03",
+   "message": ""
+  },
+  {
+   "seq": 22,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:15.300000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-8",
+    "role": "multimodal",
+    "tool": "get_visual",
+    "arguments": {
+     "element_id": "SAMPLEB-fig-2"
+    },
+    "ok": true,
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 55.0,
+    "started_at": "2026-01-01T09:00:14.700000Z"
+   }
+  },
+  {
+   "seq": 23,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:16.500000Z",
+   "type": "step",
+   "role": "multimodal",
+   "node": "read_visuals",
+   "state": "finished",
+   "sub_question_id": "sq-03",
+   "message": "Read 1 figure; 1 value disagrees with the text"
+  },
+  {
+   "seq": 24,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:16.800000Z",
+   "type": "step",
+   "role": "synthesis",
+   "node": "write_report",
+   "state": "started",
+   "sub_question_id": null,
+   "message": ""
+  },
+  {
+   "seq": 25,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:19.200000Z",
+   "type": "step",
+   "role": "synthesis",
+   "node": "write_report",
+   "state": "finished",
+   "sub_question_id": null,
+   "message": "Wrote 11 claims"
+  },
+  {
+   "seq": 26,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:19.500000Z",
+   "type": "step",
+   "role": "verification",
+   "node": "verify_claims",
+   "state": "started",
+   "sub_question_id": null,
+   "message": ""
+  },
+  {
+   "seq": 27,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:20.100000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-9",
+    "role": "verification",
+    "tool": "check_quote",
+    "arguments": {
+     "evidence_id": "ev-34d33feb53126029"
+    },
+    "ok": true,
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 12.0,
+    "started_at": "2026-01-01T09:00:19.500000Z"
+   }
+  },
+  {
+   "seq": 28,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:20.700000Z",
+   "type": "tool",
+   "call": {
+    "call_id": "tc-10",
+    "role": "verification",
+    "tool": "check_quote",
+    "arguments": {
+     "evidence_id": "ev-f0e566019e2fcadd"
+    },
+    "ok": true,
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 12.0,
+    "started_at": "2026-01-01T09:00:20.100000Z"
+   }
+  },
+  {
+   "seq": 29,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:22.700000Z",
+   "type": "step",
+   "role": "verification",
+   "node": "verify_claims",
+   "state": "finished",
+   "sub_question_id": null,
+   "message": "9 supported, 1 partly supported, 1 contradicted"
+  },
+  {
+   "seq": 30,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:23.100000Z",
+   "type": "report",
+   "report": {
+    "question": "Compare the sample models for chest X-ray reporting. What are their architectures, training data, results and limitations?",
+    "status": "answered",
+    "abstention_reason": null,
+    "claims": [
+     {
+      "claim_id": "cl-001",
+      "kind": "fact",
+      "text": "SampleNet-A connects a frozen vision transformer to a language decoder through a projection layer.",
+      "evidence_ids": [
+       "ev-336ed73e1d355803",
+       "ev-99cf60137a215aec"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-002",
+      "kind": "fact",
+      "text": "SampleNet-B retrieves five similar cases before it writes a report.",
+      "evidence_ids": [
+       "ev-60abcf80e288a000"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-003",
+      "kind": "fact",
+      "text": "SampleNet-A was trained on Placeholder-CXR, which holds 12,345 image and report pairs.",
+      "evidence_ids": [
+       "ev-93748cb48f46c6c9"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-004",
+      "kind": "fact",
+      "text": "SampleNet-B was trained on Placeholder-CXR and Example-Reports.",
+      "evidence_ids": [
+       "ev-8cf83dd78b460224"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-005",
+      "kind": "number",
+      "text": "SampleNet-A reached an F1 score of 0.50 on the Placeholder-CXR test split.",
+      "evidence_ids": [
+       "ev-34d33feb53126029",
+       "ev-63f15395be006b74"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-006",
+      "kind": "number",
+      "text": "SampleNet-B reached an F1 score of 0.60 on the same split.",
+      "evidence_ids": [
+       "ev-f0e566019e2fcadd"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-007",
+      "kind": "comparison",
+      "text": "SampleNet-B scored higher than SampleNet-A because it retrieves similar cases.",
+      "evidence_ids": [
+       "ev-34d33feb53126029",
+       "ev-f0e566019e2fcadd"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-008",
+      "kind": "visual",
+      "text": "In the bar chart, the F1 score rises as more cases are retrieved, to 0.62 with five cases.",
+      "evidence_ids": [
+       "ev-09acf109e9e69bd3"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-009",
+      "kind": "limitation",
+      "text": "SampleNet-A was developed on images from a single hospital.",
+      "evidence_ids": [
+       "ev-164117d4f05c1c1a"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-010",
+      "kind": "limitation",
+      "text": "SampleNet-B was not validated on outside data.",
+      "evidence_ids": [
+       "ev-9722283991090511"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-011",
+      "kind": "gap",
+      "text": "Neither model appears to have been tested at a hospital that did not supply training data, and testing at outside hospitals may be uncommon in this field.",
+      "evidence_ids": [
+       "ev-164117d4f05c1c1a",
+       "ev-9722283991090511",
+       "ev-cf987996be83d2dd"
+      ],
+      "unconfirmed_reading": false
+     },
+     {
+      "claim_id": "cl-012",
+      "kind": "visual",
+      "text": "With one retrieved case, SampleNet-B reached an F1 score of 0.57.",
+      "evidence_ids": [
+       "ev-09acf109e9e69bd3"
+      ],
+      "unconfirmed_reading": true
+     },
+     {
+      "claim_id": "cl-013",
+      "kind": "limitation",
+      "text": "Retrieval made SampleNet-B slower by 1.5 seconds for each report.",
+      "evidence_ids": [
+       "ev-9722283991090511"
+      ],
+      "unconfirmed_reading": false
+     }
+    ],
+    "verdicts": [
+     {
+      "claim_id": "cl-001",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-002",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-003",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-004",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-005",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-006",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-007",
+      "label": "partial",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": false,
+        "detail": "The cause is not stated in either passage."
+       }
+      ],
+      "rationale": "The scores support the ranking. The passages do not compare the two models, so the cause is not shown.",
+      "suggested_fix": "SampleNet-B reported a higher F1 score than SampleNet-A on the same split."
+     },
+     {
+      "claim_id": "cl-008",
+      "label": "contradicted",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": false,
+        "detail": "0.62 is not in the printed text; the paper states 0.60."
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The chart was read as 0.62, but the text of the paper gives 0.60.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-009",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-010",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-011",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The cited passage states this directly.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-012",
+      "label": "supported",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": true,
+        "detail": null
+       }
+      ],
+      "rationale": "The reading of the chart states this value.",
+      "suggested_fix": null
+     },
+     {
+      "claim_id": "cl-013",
+      "label": "partial",
+      "checks": [
+       {
+        "check": "citation_exists",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "quote_in_source",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "numbers_in_evidence",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "check": "entailment",
+        "passed": null,
+        "detail": null
+       }
+      ],
+      "rationale": "The source exists, but it was not checked whether it supports this statement.",
+      "suggested_fix": null
+     }
+    ],
+    "sections": [
+     {
+      "heading": "Architectures",
+      "claim_ids": [
+       "cl-001",
+       "cl-002"
+      ]
+     },
+     {
+      "heading": "Training data",
+      "claim_ids": [
+       "cl-003",
+       "cl-004"
+      ]
+     },
+     {
+      "heading": "Reported results",
+      "claim_ids": [
+       "cl-005",
+       "cl-006",
+       "cl-007",
+       "cl-012"
+      ]
+     },
+     {
+      "heading": "Limitations",
+      "claim_ids": [
+       "cl-009",
+       "cl-010",
+       "cl-013"
+      ]
+     },
+     {
+      "heading": "Possible research gaps",
+      "claim_ids": [
+       "cl-011"
+      ]
+     }
+    ],
+    "tables": [
+     {
+      "title": "Models compared",
+      "columns": [
+       "Architecture",
+       "Training data",
+       "Test F1",
+       "F1, one case",
+       "Speed",
+       "Limitation"
+      ],
+      "rows": [
+       {
+        "subject": "SampleNet-A",
+        "paper_id": "SAMPLEA",
+        "cells": [
+         {
+          "text": "Frozen encoder, projection layer, decoder",
+          "claim_id": "cl-001",
+          "state": "value"
+         },
+         {
+          "text": "Placeholder-CXR",
+          "claim_id": "cl-003",
+          "state": "value"
+         },
+         {
+          "text": "0.50",
+          "claim_id": "cl-005",
+          "state": "value"
+         },
+         {
+          "text": "",
+          "claim_id": null,
+          "state": "not_reported"
+         },
+         {
+          "text": "not reported",
+          "claim_id": null,
+          "state": "not_reported"
+         },
+         {
+          "text": "One hospital",
+          "claim_id": "cl-009",
+          "state": "value"
+         }
+        ]
+       },
+       {
+        "subject": "SampleNet-B",
+        "paper_id": "SAMPLEB",
+        "cells": [
+         {
+          "text": "Retrieval, then decoder",
+          "claim_id": "cl-002",
+          "state": "value"
+         },
+         {
+          "text": "Placeholder-CXR, Example-Reports",
+          "claim_id": "cl-004",
+          "state": "value"
+         },
+         {
+          "text": "0.60",
+          "claim_id": "cl-006",
+          "state": "value"
+         },
+         {
+          "text": "0.57",
+          "claim_id": "cl-012",
+          "state": "value"
+         },
+         {
+          "text": "",
+          "claim_id": null,
+          "state": "not_supported"
+         },
+         {
+          "text": "No external validation",
+          "claim_id": "cl-010",
+          "state": "value"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "visuals": [
+     {
+      "element_id": "SAMPLEA-fig-1",
+      "claim_ids": [
+       "cl-001"
+      ]
+     },
+     {
+      "element_id": "SAMPLEB-fig-2",
+      "claim_ids": [
+       "cl-008"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev-336ed73e1d355803",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "SampleNet-A joins a vision transformer to a language decoder through a small projection layer. The image encoder is frozen, and only the projection layer and the decoder are trained.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p001-b005",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.3464,
+          "x1": 0.9008,
+          "y1": 0.3911
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEA-c0005"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-93748cb48f46c6c9",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "The model was trained on Placeholder-CXR, an invented collection of 12,345 image and report pairs.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p001-b006",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.4012,
+          "x1": 0.9008,
+          "y1": 0.4459
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEA-c0006"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-34d33feb53126029",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "On the Placeholder-CXR test split, SampleNet-A reached an F1 score of 0.50 and a BLEU-4 score of 0.10.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p001-b011",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.8134,
+          "x1": 0.9008,
+          "y1": 0.8581
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": "SAMPLEA-c0011"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-164117d4f05c1c1a",
+      "paper_id": "SAMPLEA",
+      "kind": "text",
+      "quote": "All images came from a single invented hospital, so the results may not hold elsewhere.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-p002-b002",
+       "regions": [
+        {
+         "page": 2,
+         "page_label": "102",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.2515,
+          "x1": 0.9008,
+          "y1": 0.2962
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "3 Limitations"
+       ],
+       "chunk_id": "SAMPLEA-c0014"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-63f15395be006b74",
+      "paper_id": "SAMPLEA",
+      "kind": "table",
+      "quote": "Table 1. Invented results of SampleNet-A on the two Placeholder-CXR splits.\nSplit | Studies | F1 | BLEU-4\nValidation | 1,000 | 0.52 | 0.11\nTest | 2,000 | 0.50 | 0.10",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-tab-1",
+       "regions": [
+        {
+         "page": 2,
+         "page_label": "102",
+         "bbox": {
+          "x0": 0.1042,
+          "y0": 0.0937,
+          "x1": 0.8958,
+          "y1": 0.1696
+         }
+        }
+       ],
+       "label": "Table 1",
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": null
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-99cf60137a215aec",
+      "paper_id": "SAMPLEA",
+      "kind": "figure",
+      "quote": "Figure 1. Overview of SampleNet-A. The projection layer links the frozen image encoder to the decoder.",
+      "locator": {
+       "paper_id": "SAMPLEA",
+       "element_id": "SAMPLEA-fig-1",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "101",
+         "bbox": {
+          "x0": 0.1042,
+          "y0": 0.4573,
+          "x1": 0.8958,
+          "y1": 0.6219
+         }
+        }
+       ],
+       "label": "Figure 1",
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": null
+      },
+      "interpretation": {
+       "element_id": "SAMPLEA-fig-1",
+       "model": "sample-vlm",
+       "prompt_sha": "000000000000",
+       "question": "How do the parts connect?",
+       "description": "Five boxes joined left to right by arrows: chest X-ray, frozen image encoder, projection layer, language decoder, report.",
+       "readings": [
+        {
+         "name": "Component 3",
+         "value": "Projection layer",
+         "unit": null,
+         "check": "matched",
+         "matched_element_id": "SAMPLEA-p001-b005"
+        }
+       ]
+      }
+     },
+     {
+      "evidence_id": "ev-60abcf80e288a000",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "SampleNet-B first retrieves five similar cases and then writes a report with those cases in its context.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p001-b005",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.3464,
+          "x1": 0.9008,
+          "y1": 0.3911
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEB-c0005"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-8cf83dd78b460224",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "We trained SampleNet-B on Placeholder-CXR and on Example-Reports, a second invented collection with 6,789 studies.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p001-b006",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.4012,
+          "x1": 0.9008,
+          "y1": 0.4459
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Methods"
+       ],
+       "chunk_id": "SAMPLEB-c0006"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-f0e566019e2fcadd",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "SampleNet-B obtained an F1 score of 0.60 on the Placeholder-CXR test split.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p001-b009",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.5528,
+          "x1": 0.9008,
+          "y1": 0.5975
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": "SAMPLEB-c0009"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-9722283991090511",
+      "paper_id": "SAMPLEB",
+      "kind": "text",
+      "quote": "External validation was not performed.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-p002-b000",
+       "regions": [
+        {
+         "page": 2,
+         "page_label": "2",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.0924,
+          "x1": 0.9008,
+          "y1": 0.1191
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "3 Limitations"
+       ],
+       "chunk_id": "SAMPLEB-c0012"
+      },
+      "interpretation": null
+     },
+     {
+      "evidence_id": "ev-09acf109e9e69bd3",
+      "paper_id": "SAMPLEB",
+      "kind": "figure",
+      "quote": "Figure 2. Invented F1 scores on Placeholder-CXR with and without retrieval.",
+      "locator": {
+       "paper_id": "SAMPLEB",
+       "element_id": "SAMPLEB-fig-2",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "1",
+         "bbox": {
+          "x0": 0.1042,
+          "y0": 0.6089,
+          "x1": 0.8958,
+          "y1": 0.8241
+         }
+        }
+       ],
+       "label": "Figure 2",
+       "section_path": [
+        "2 Results"
+       ],
+       "chunk_id": null
+      },
+      "interpretation": {
+       "element_id": "SAMPLEB-fig-2",
+       "model": "sample-vlm",
+       "prompt_sha": "000000000000",
+       "question": "What F1 score does each bar show?",
+       "description": "Three bars that rise from left to right: no retrieval, one case, five cases.",
+       "readings": [
+        {
+         "name": "No retrieval",
+         "value": "0.55",
+         "unit": null,
+         "check": "matched",
+         "matched_element_id": "SAMPLEB-p001-b009"
+        },
+        {
+         "name": "1 case",
+         "value": "0.57",
+         "unit": null,
+         "check": "printed",
+         "matched_element_id": null
+        },
+        {
+         "name": "5 cases",
+         "value": "0.62",
+         "unit": null,
+         "check": "mismatched",
+         "matched_element_id": "SAMPLEB-p001-b009"
+        }
+       ]
+      }
+     },
+     {
+      "evidence_id": "ev-cf987996be83d2dd",
+      "paper_id": "SAMPLEC",
+      "kind": "text",
+      "quote": "Of the ten invented systems reviewed, two were tested on images from a hospital that had not supplied training data.",
+      "locator": {
+       "paper_id": "SAMPLEC",
+       "element_id": "SAMPLEC-p001-b003",
+       "regions": [
+        {
+         "page": 1,
+         "page_label": "55",
+         "bbox": {
+          "x0": 0.0992,
+          "y0": 0.2206,
+          "x1": 0.9008,
+          "y1": 0.2653
+         }
+        }
+       ],
+       "label": null,
+       "section_path": [
+        "1 Findings"
+       ],
+       "chunk_id": "SAMPLEC-c0003"
+      },
+      "interpretation": null
+     }
+    ],
+    "left_out": 1,
+    "notes": [
+     "Sample note: one part of the question was not searched, because the limit of searches was reached."
+    ],
+    "confidence": 0.769
+   }
+  },
+  {
+   "seq": 31,
+   "run_id": "sample-run",
+   "at": "2026-01-01T09:00:23.300000Z",
+   "type": "status",
+   "status": "completed"
+  }
+ ],
+ "graph": {
+  "entities": [
+   {
+    "entity_id": "paper:samplea",
+    "type": "Paper",
+    "name": "SAMPLEA",
+    "aliases": [
+     "Sample paper A: SampleNet-A, an invented model that writes chest X-ray reports"
+    ],
+    "paper_ids": [
+     "SAMPLEA"
+    ]
+   },
+   {
+    "entity_id": "paper:sampleb",
+    "type": "Paper",
+    "name": "SAMPLEB",
+    "aliases": [
+     "Sample paper B: SampleNet-B and retrieval of similar invented cases"
+    ],
+    "paper_ids": [
+     "SAMPLEB"
+    ]
+   },
+   {
+    "entity_id": "model:samplenet-a",
+    "type": "Model",
+    "name": "SampleNet-A",
+    "aliases": [],
+    "paper_ids": [
+     "SAMPLEA"
+    ]
+   },
+   {
+    "entity_id": "model:samplenet-b",
+    "type": "Model",
+    "name": "SampleNet-B",
+    "aliases": [
+     "SNB"
+    ],
+    "paper_ids": [
+     "SAMPLEB"
+    ]
+   },
+   {
+    "entity_id": "dataset:placeholder-cxr",
+    "type": "Dataset",
+    "name": "Placeholder-CXR",
+    "aliases": [],
+    "paper_ids": [
+     "SAMPLEA",
+     "SAMPLEB"
+    ]
+   },
+   {
+    "entity_id": "dataset:example-reports",
+    "type": "Dataset",
+    "name": "Example-Reports",
+    "aliases": [],
+    "paper_ids": [
+     "SAMPLEB"
+    ]
+   },
+   {
+    "entity_id": "metric:f1",
+    "type": "Metric",
+    "name": "F1",
+    "aliases": [],
+    "paper_ids": [
+     "SAMPLEA",
+     "SAMPLEB"
+    ]
+   },
+   {
+    "entity_id": "task:report-generation",
+    "type": "Task",
+    "name": "Report generation",
+    "aliases": [],
+    "paper_ids": [
+     "SAMPLEA",
+     "SAMPLEB"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "edge_id": "ed-02c0a7dd68630117",
+    "type": "USES_MODEL",
+    "source_id": "paper:samplea",
+    "target_id": "model:samplenet-a",
+    "paper_id": "SAMPLEA",
+    "evidence_ids": [
+     "ev-336ed73e1d355803"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-31de7da0f2620095",
+    "type": "USES_MODEL",
+    "source_id": "paper:sampleb",
+    "target_id": "model:samplenet-b",
+    "paper_id": "SAMPLEB",
+    "evidence_ids": [
+     "ev-60abcf80e288a000"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-5dfb0b7166484921",
+    "type": "TRAINED_ON",
+    "source_id": "model:samplenet-a",
+    "target_id": "dataset:placeholder-cxr",
+    "paper_id": "SAMPLEA",
+    "evidence_ids": [
+     "ev-93748cb48f46c6c9"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-b793a3f3f602c4e4",
+    "type": "TRAINED_ON",
+    "source_id": "model:samplenet-b",
+    "target_id": "dataset:placeholder-cxr",
+    "paper_id": "SAMPLEB",
+    "evidence_ids": [
+     "ev-8cf83dd78b460224"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-0ccd1516ed4561d8",
+    "type": "TRAINED_ON",
+    "source_id": "model:samplenet-b",
+    "target_id": "dataset:example-reports",
+    "paper_id": "SAMPLEB",
+    "evidence_ids": [
+     "ev-8cf83dd78b460224"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-696427b854bf532c",
+    "type": "EVALUATED_ON",
+    "source_id": "model:samplenet-a",
+    "target_id": "dataset:placeholder-cxr",
+    "paper_id": "SAMPLEA",
+    "evidence_ids": [
+     "ev-34d33feb53126029"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-7808839a55dca630",
+    "type": "EVALUATED_ON",
+    "source_id": "model:samplenet-b",
+    "target_id": "dataset:placeholder-cxr",
+    "paper_id": "SAMPLEB",
+    "evidence_ids": [
+     "ev-f0e566019e2fcadd"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-3fd8fe6f84da38a4",
+    "type": "REPORTS_METRIC",
+    "source_id": "model:samplenet-a",
+    "target_id": "metric:f1",
+    "paper_id": "SAMPLEA",
+    "evidence_ids": [
+     "ev-34d33feb53126029"
+    ],
+    "result": {
+     "value": 0.5,
+     "raw_text": "0.50",
+     "unit": null,
+     "dataset_id": "dataset:placeholder-cxr",
+     "task_id": null,
+     "split": "test"
+    },
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-682e5771ed39644e",
+    "type": "REPORTS_METRIC",
+    "source_id": "model:samplenet-b",
+    "target_id": "metric:f1",
+    "paper_id": "SAMPLEB",
+    "evidence_ids": [
+     "ev-f0e566019e2fcadd"
+    ],
+    "result": {
+     "value": 0.6,
+     "raw_text": "0.60",
+     "unit": null,
+     "dataset_id": "dataset:placeholder-cxr",
+     "task_id": null,
+     "split": "test"
+    },
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-79fc92d4ed890f6e",
+    "type": "ADDRESSES_TASK",
+    "source_id": "model:samplenet-a",
+    "target_id": "task:report-generation",
+    "paper_id": "SAMPLEA",
+    "evidence_ids": [
+     "ev-336ed73e1d355803"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-60b4358ed7baf7b1",
+    "type": "ADDRESSES_TASK",
+    "source_id": "model:samplenet-b",
+    "target_id": "task:report-generation",
+    "paper_id": "SAMPLEB",
+    "evidence_ids": [
+     "ev-60abcf80e288a000"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "verified",
+    "check_note": null,
+    "confidence": 0.9
+   },
+   {
+    "edge_id": "ed-80063049c61754c9",
+    "type": "COMPARES_WITH",
+    "source_id": "model:samplenet-b",
+    "target_id": "model:samplenet-a",
+    "paper_id": "SAMPLEB",
+    "evidence_ids": [
+     "ev-f0e566019e2fcadd"
+    ],
+    "result": null,
+    "method": "llm",
+    "extractor": "sample-llm",
+    "status": "rejected",
+    "check_note": null,
+    "confidence": 0.9
+   }
+  ]
+ },
+ "experiments": {
+  "experiments": [
+   {
+    "experiment_id": "E0",
+    "name": "Direct LLM",
+    "tests": "Baseline: what does the model answer without any retrieval?",
+    "compare_with": null,
+    "questions_done": 100,
+    "metrics": [
+     {
+      "metric": "correctness",
+      "group": "all",
+      "n": 100,
+      "value": 0.2,
+      "ci_low": 0.1,
+      "ci_high": 0.30000000000000004
+     },
+     {
+      "metric": "correctness",
+      "group": "text",
+      "n": 20,
+      "value": 0.2,
+      "ci_low": 0.0,
+      "ci_high": 0.4
+     },
+     {
+      "metric": "correctness",
+      "group": "table",
+      "n": 20,
+      "value": 0.2,
+      "ci_low": 0.0,
+      "ci_high": 0.4
+     },
+     {
+      "metric": "correctness",
+      "group": "figure",
+      "n": 20,
+      "value": 0.2,
+      "ci_low": 0.0,
+      "ci_high": 0.4
+     },
+     {
+      "metric": "correctness",
+      "group": "cross_paper",
+      "n": 20,
+      "value": 0.2,
+      "ci_low": 0.0,
+      "ci_high": 0.4
+     },
+     {
+      "metric": "correctness",
+      "group": "multi_hop",
+      "n": 10,
+      "value": 0.2,
+      "ci_low": 0.0,
+      "ci_high": 0.4
+     },
+     {
+      "metric": "correctness",
+      "group": "unanswerable",
+      "n": 10,
+      "value": 0.2,
+      "ci_low": 0.0,
+      "ci_high": 0.4
+     },
+     {
+      "metric": "latency_s",
+      "group": "all",
+      "n": 100,
+      "value": 5.0,
+      "ci_low": 0.0,
+      "ci_high": 10.0
+     }
+    ]
+   },
+   {
+    "experiment_id": "E1",
+    "name": "Dense text RAG",
+    "tests": "Does retrieving passages help at all?",
+    "compare_with": "E0",
+    "questions_done": 100,
+    "metrics": [
+     {
+      "metric": "recall_10",
+      "group": "all",
+      "n": 100,
+      "value": 0.5,
+      "ci_low": 0.4,
+      "ci_high": 0.6
+     },
+     {
+      "metric": "correctness",
+      "group": "all",
+      "n": 100,
+      "value": 0.4,
+      "ci_low": 0.30000000000000004,
+      "ci_high": 0.5
+     },
+     {
+      "metric": "correctness",
+      "group": "text",
+      "n": 20,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "table",
+      "n": 20,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "figure",
+      "n": 20,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "cross_paper",
+      "n": 20,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "multi_hop",
+      "n": 10,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "unanswerable",
+      "n": 10,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "unsupported_rate",
+      "group": "all",
+      "n": 100,
+      "value": 0.4,
+      "ci_low": 0.30000000000000004,
+      "ci_high": 0.5
+     },
+     {
+      "metric": "latency_s",
+      "group": "all",
+      "n": 100,
+      "value": 10.0,
+      "ci_low": 5.0,
+      "ci_high": 15.0
+     }
+    ]
+   },
+   {
+    "experiment_id": "E2",
+    "name": "Hybrid RAG",
+    "tests": "Does adding BM25 to dense retrieval help?",
+    "compare_with": "E1",
+    "questions_done": 100,
+    "metrics": [
+     {
+      "metric": "recall_10",
+      "group": "all",
+      "n": 100,
+      "value": 0.6,
+      "ci_low": 0.5,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "all",
+      "n": 100,
+      "value": 0.4,
+      "ci_low": 0.30000000000000004,
+      "ci_high": 0.5
+     },
+     {
+      "metric": "correctness",
+      "group": "text",
+      "n": 20,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "table",
+      "n": 20,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "figure",
+      "n": 20,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "cross_paper",
+      "n": 20,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "multi_hop",
+      "n": 10,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "correctness",
+      "group": "unanswerable",
+      "n": 10,
+      "value": 0.4,
+      "ci_low": 0.2,
+      "ci_high": 0.6000000000000001
+     },
+     {
+      "metric": "unsupported_rate",
+      "group": "all",
+      "n": 100,
+      "value": 0.4,
+      "ci_low": 0.30000000000000004,
+      "ci_high": 0.5
+     },
+     {
+      "metric": "latency_s",
+      "group": "all",
+      "n": 100,
+      "value": 10.0,
+      "ci_low": 5.0,
+      "ci_high": 15.0
+     }
+    ]
+   },
+   {
+    "experiment_id": "E3",
+    "name": "Hybrid RAG + reranking",
+    "tests": "Does reranking put better evidence in front of the model?",
+    "compare_with": "E2",
+    "questions_done": 100,
+    "metrics": [
+     {
+      "metric": "recall_10",
+      "group": "all",
+      "n": 100,
+      "value": 0.6,
+      "ci_low": 0.5,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "all",
+      "n": 100,
+      "value": 0.5,
+      "ci_low": 0.4,
+      "ci_high": 0.6
+     },
+     {
+      "metric": "correctness",
+      "group": "text",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "table",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "figure",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "cross_paper",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "multi_hop",
+      "n": 10,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "unanswerable",
+      "n": 10,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "unsupported_rate",
+      "group": "all",
+      "n": 100,
+      "value": 0.3,
+      "ci_low": 0.19999999999999998,
+      "ci_high": 0.4
+     },
+     {
+      "metric": "latency_s",
+      "group": "all",
+      "n": 100,
+      "value": 15.0,
+      "ci_low": 10.0,
+      "ci_high": 20.0
+     }
+    ]
+   },
+   {
+    "experiment_id": "E4",
+    "name": "E3 + GraphRAG",
+    "tests": "Does the knowledge graph help cross-paper and multi-hop questions?",
+    "compare_with": "E3",
+    "questions_done": 100,
+    "metrics": [
+     {
+      "metric": "recall_10",
+      "group": "all",
+      "n": 100,
+      "value": 0.7,
+      "ci_low": 0.6,
+      "ci_high": 0.7999999999999999
+     },
+     {
+      "metric": "correctness",
+      "group": "all",
+      "n": 100,
+      "value": 0.5,
+      "ci_low": 0.4,
+      "ci_high": 0.6
+     },
+     {
+      "metric": "correctness",
+      "group": "text",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "table",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "figure",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "cross_paper",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "multi_hop",
+      "n": 10,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "unanswerable",
+      "n": 10,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "unsupported_rate",
+      "group": "all",
+      "n": 100,
+      "value": 0.3,
+      "ci_low": 0.19999999999999998,
+      "ci_high": 0.4
+     },
+     {
+      "metric": "latency_s",
+      "group": "all",
+      "n": 100,
+      "value": 20.0,
+      "ci_low": 15.0,
+      "ci_high": 25.0
+     }
+    ]
+   },
+   {
+    "experiment_id": "E5",
+    "name": "E4 + multimodal",
+    "tests": "Does looking at figures and tables as images help?",
+    "compare_with": "E4",
+    "questions_done": 100,
+    "metrics": [
+     {
+      "metric": "recall_10",
+      "group": "all",
+      "n": 100,
+      "value": 0.7,
+      "ci_low": 0.6,
+      "ci_high": 0.7999999999999999
+     },
+     {
+      "metric": "correctness",
+      "group": "all",
+      "n": 100,
+      "value": 0.6,
+      "ci_low": 0.5,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "text",
+      "n": 20,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "table",
+      "n": 20,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "figure",
+      "n": 20,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "cross_paper",
+      "n": 20,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "multi_hop",
+      "n": 10,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "unanswerable",
+      "n": 10,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "unsupported_rate",
+      "group": "all",
+      "n": 100,
+      "value": 0.3,
+      "ci_low": 0.19999999999999998,
+      "ci_high": 0.4
+     },
+     {
+      "metric": "latency_s",
+      "group": "all",
+      "n": 100,
+      "value": 30.0,
+      "ci_low": 25.0,
+      "ci_high": 35.0
+     }
+    ]
+   },
+   {
+    "experiment_id": "E6",
+    "name": "E5 + claim verification",
+    "tests": "Does checking each claim make citations more reliable?",
+    "compare_with": "E5",
+    "questions_done": 100,
+    "metrics": [
+     {
+      "metric": "recall_10",
+      "group": "all",
+      "n": 100,
+      "value": 0.7,
+      "ci_low": 0.6,
+      "ci_high": 0.7999999999999999
+     },
+     {
+      "metric": "correctness",
+      "group": "all",
+      "n": 100,
+      "value": 0.6,
+      "ci_low": 0.5,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "text",
+      "n": 20,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "table",
+      "n": 20,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "figure",
+      "n": 20,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "cross_paper",
+      "n": 20,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "multi_hop",
+      "n": 10,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "correctness",
+      "group": "unanswerable",
+      "n": 10,
+      "value": 0.6,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8
+     },
+     {
+      "metric": "unsupported_rate",
+      "group": "all",
+      "n": 100,
+      "value": 0.1,
+      "ci_low": 0.0,
+      "ci_high": 0.2
+     },
+     {
+      "metric": "latency_s",
+      "group": "all",
+      "n": 100,
+      "value": 40.0,
+      "ci_low": 35.0,
+      "ci_high": 45.0
+     }
+    ]
+   },
+   {
+    "experiment_id": "S1",
+    "name": "Single agent",
+    "tests": "Do five specialised roles beat one agent with the same tools and budget?",
+    "compare_with": "E6",
+    "questions_done": 100,
+    "metrics": [
+     {
+      "metric": "recall_10",
+      "group": "all",
+      "n": 100,
+      "value": 0.6,
+      "ci_low": 0.5,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "all",
+      "n": 100,
+      "value": 0.5,
+      "ci_low": 0.4,
+      "ci_high": 0.6
+     },
+     {
+      "metric": "correctness",
+      "group": "text",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "table",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "figure",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "cross_paper",
+      "n": 20,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "multi_hop",
+      "n": 10,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "correctness",
+      "group": "unanswerable",
+      "n": 10,
+      "value": 0.5,
+      "ci_low": 0.3,
+      "ci_high": 0.7
+     },
+     {
+      "metric": "unsupported_rate",
+      "group": "all",
+      "n": 100,
+      "value": 0.2,
+      "ci_low": 0.1,
+      "ci_high": 0.30000000000000004
+     },
+     {
+      "metric": "latency_s",
+      "group": "all",
+      "n": 100,
+      "value": 30.0,
+      "ci_low": 25.0,
+      "ci_high": 35.0
+     }
+    ]
+   }
+  ],
+  "differences": [
+   {
+    "metric": "correctness",
+    "experiment_id": "E1",
+    "baseline_id": "E0",
+    "n": 100,
+    "difference": 0.2,
+    "ci_low": 0.12,
+    "ci_high": 0.28
+   },
+   {
+    "metric": "latency_s",
+    "experiment_id": "E1",
+    "baseline_id": "E0",
+    "n": 100,
+    "difference": 5.0,
+    "ci_low": 1.0,
+    "ci_high": 9.0
+   },
+   {
+    "metric": "recall_10",
+    "experiment_id": "E2",
+    "baseline_id": "E1",
+    "n": 100,
+    "difference": 0.09999999999999998,
+    "ci_low": 0.019999999999999962,
+    "ci_high": 0.18
+   },
+   {
+    "metric": "correctness",
+    "experiment_id": "E2",
+    "baseline_id": "E1",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -0.08000000000000002,
+    "ci_high": 0.08000000000000002
+   },
+   {
+    "metric": "unsupported_rate",
+    "experiment_id": "E2",
+    "baseline_id": "E1",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -0.08000000000000002,
+    "ci_high": 0.08000000000000002
+   },
+   {
+    "metric": "latency_s",
+    "experiment_id": "E2",
+    "baseline_id": "E1",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -4.0,
+    "ci_high": 4.0
+   },
+   {
+    "metric": "recall_10",
+    "experiment_id": "E3",
+    "baseline_id": "E2",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -0.08000000000000002,
+    "ci_high": 0.08000000000000002
+   },
+   {
+    "metric": "correctness",
+    "experiment_id": "E3",
+    "baseline_id": "E2",
+    "n": 100,
+    "difference": 0.09999999999999998,
+    "ci_low": 0.019999999999999962,
+    "ci_high": 0.18
+   },
+   {
+    "metric": "unsupported_rate",
+    "experiment_id": "E3",
+    "baseline_id": "E2",
+    "n": 100,
+    "difference": -0.10000000000000003,
+    "ci_low": -0.18000000000000005,
+    "ci_high": -0.020000000000000018
+   },
+   {
+    "metric": "latency_s",
+    "experiment_id": "E3",
+    "baseline_id": "E2",
+    "n": 100,
+    "difference": 5.0,
+    "ci_low": 1.0,
+    "ci_high": 9.0
+   },
+   {
+    "metric": "recall_10",
+    "experiment_id": "E4",
+    "baseline_id": "E3",
+    "n": 100,
+    "difference": 0.09999999999999998,
+    "ci_low": 0.019999999999999962,
+    "ci_high": 0.18
+   },
+   {
+    "metric": "correctness",
+    "experiment_id": "E4",
+    "baseline_id": "E3",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -0.08000000000000002,
+    "ci_high": 0.08000000000000002
+   },
+   {
+    "metric": "unsupported_rate",
+    "experiment_id": "E4",
+    "baseline_id": "E3",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -0.08000000000000002,
+    "ci_high": 0.08000000000000002
+   },
+   {
+    "metric": "latency_s",
+    "experiment_id": "E4",
+    "baseline_id": "E3",
+    "n": 100,
+    "difference": 5.0,
+    "ci_low": 1.0,
+    "ci_high": 9.0
+   },
+   {
+    "metric": "recall_10",
+    "experiment_id": "E5",
+    "baseline_id": "E4",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -0.08000000000000002,
+    "ci_high": 0.08000000000000002
+   },
+   {
+    "metric": "correctness",
+    "experiment_id": "E5",
+    "baseline_id": "E4",
+    "n": 100,
+    "difference": 0.09999999999999998,
+    "ci_low": 0.019999999999999962,
+    "ci_high": 0.18
+   },
+   {
+    "metric": "unsupported_rate",
+    "experiment_id": "E5",
+    "baseline_id": "E4",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -0.08000000000000002,
+    "ci_high": 0.08000000000000002
+   },
+   {
+    "metric": "latency_s",
+    "experiment_id": "E5",
+    "baseline_id": "E4",
+    "n": 100,
+    "difference": 10.0,
+    "ci_low": 6.0,
+    "ci_high": 14.0
+   },
+   {
+    "metric": "recall_10",
+    "experiment_id": "E6",
+    "baseline_id": "E5",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -0.08000000000000002,
+    "ci_high": 0.08000000000000002
+   },
+   {
+    "metric": "correctness",
+    "experiment_id": "E6",
+    "baseline_id": "E5",
+    "n": 100,
+    "difference": 0.0,
+    "ci_low": -0.08000000000000002,
+    "ci_high": 0.08000000000000002
+   },
+   {
+    "metric": "unsupported_rate",
+    "experiment_id": "E6",
+    "baseline_id": "E5",
+    "n": 100,
+    "difference": -0.19999999999999998,
+    "ci_low": -0.28,
+    "ci_high": -0.11999999999999997
+   },
+   {
+    "metric": "latency_s",
+    "experiment_id": "E6",
+    "baseline_id": "E5",
+    "n": 100,
+    "difference": 10.0,
+    "ci_low": 6.0,
+    "ci_high": 14.0
+   },
+   {
+    "metric": "recall_10",
+    "experiment_id": "S1",
+    "baseline_id": "E6",
+    "n": 100,
+    "difference": -0.09999999999999998,
+    "ci_low": -0.18,
+    "ci_high": -0.019999999999999962
+   },
+   {
+    "metric": "correctness",
+    "experiment_id": "S1",
+    "baseline_id": "E6",
+    "n": 100,
+    "difference": -0.09999999999999998,
+    "ci_low": -0.18,
+    "ci_high": -0.019999999999999962
+   },
+   {
+    "metric": "unsupported_rate",
+    "experiment_id": "S1",
+    "baseline_id": "E6",
+    "n": 100,
+    "difference": 0.1,
+    "ci_low": 0.01999999999999999,
+    "ci_high": 0.18000000000000002
+   },
+   {
+    "metric": "latency_s",
+    "experiment_id": "S1",
+    "baseline_id": "E6",
+    "n": 100,
+    "difference": -10.0,
+    "ci_low": -14.0,
+    "ci_high": -6.0
+   }
+  ]
+ },
+ "health": {
+  "ok": true,
+  "version": "sample",
+  "services": [
+   {
+    "name": "database",
+    "ok": true,
+    "detail": null
+   },
+   {
+    "name": "qdrant",
+    "ok": true,
+    "detail": null
+   },
+   {
+    "name": "neo4j",
+    "ok": true,
+    "detail": null
+   },
+   {
+    "name": "agents",
+    "ok": true,
+    "detail": null
+   }
+  ]
+ }
+}

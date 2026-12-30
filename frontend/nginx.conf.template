@@ -1,0 +1,30 @@
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+
+    location /api/ {
+        proxy_pass ${API_UPSTREAM};
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        # Without a token the API answers only to this computer's own names.
+        proxy_set_header Host localhost;
+        # Run events must arrive one by one, and a long step may be silent for minutes.
+        proxy_buffering off;
+        proxy_read_timeout 20m;
+    }
+
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # nginx does not know the .mjs ending, and browsers refuse a worker without a script type.
+    location ~ \.mjs$ {
+        types { }
+        default_type text/javascript;
+    }
+
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri /index.html;
+    }
+}
