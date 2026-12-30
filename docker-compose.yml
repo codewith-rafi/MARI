@@ -1,0 +1,91 @@
+# Databases for the platform. Everything listens on this computer only.
+# Memory limits are sized for a 32 GB laptop: about 3 GB in total, plus 1 GB with the tracing profile.
+name: mari
+
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: mari
+      POSTGRES_DB: mari
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env first}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["postgres:/var/lib/postgresql"]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mari -d mari"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: ["qdrant:/qdrant/storage"]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  neo4j:
+    image: neo4j:5.26.35-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?copy .env.example to .env first}
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 768m
+      NEO4J_server_memory_pagecache_size: 256m
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
+    volumes: ["neo4j:/data"]
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:7474 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # Optional: docker compose --profile app up -d --build
+  # The API, the interface and the MCP tool server in one container. On Windows `uv run mari start` is simpler and uses the graphics card.
+  app:
+    build: .
+    profiles: ["app"]
+    env_file: .env
+    environment:
+      MARI_DATABASE_URL: postgresql+psycopg://mari:${POSTGRES_PASSWORD}@postgres:5432/mari
+      MARI_QDRANT_URL: http://qdrant:6333
+      MARI_NEO4J_URL: bolt://neo4j:7687
+      MARI_NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+      MARI_TRACING_URL: ${MARI_TRACING_URL:+http://phoenix:6006}
+      MARI_PUBLISHED_LOCALLY: "true"
+    command: ["start", "--host", "0.0.0.0", "--no-browser"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./data:/app/data"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+      neo4j: {condition: service_healthy}
+    restart: unless-stopped
+
+  # Optional: docker compose --profile tracing up -d, with MARI_TRACING_URL in .env
+  phoenix:
+    image: arizephoenix/phoenix:23.3.0
+    profiles: ["tracing"]
+    environment:
+      PHOENIX_WORKING_DIR: /data
+      PHOENIX_TELEMETRY_ENABLED: "false"
+      PHOENIX_DISABLE_AGENT_ASSISTANT: "true"
+      PHOENIX_ENABLE_AUTH: "false" # the port is open to this computer only
+    ports: ["127.0.0.1:6006:6006"]
+    volumes: ["phoenix:/data"]
+    mem_limit: 1g
+    restart: unless-stopped
+
+volumes:
+  postgres:
+  qdrant:
+  neo4j:
+  phoenix:
