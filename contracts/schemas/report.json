@@ -1,0 +1,746 @@
+{
+  "$defs": {
+    "AnswerStatus": {
+      "enum": [
+        "answered",
+        "partial",
+        "abstained"
+      ],
+      "title": "AnswerStatus",
+      "type": "string"
+    },
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Rectangle on the page as shown to a reader: fractions of width/height, origin at the top left.",
+      "properties": {
+        "x0": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X0",
+          "type": "number"
+        },
+        "y0": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y0",
+          "type": "number"
+        },
+        "x1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X1",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "CellState": {
+      "enum": [
+        "value",
+        "not_reported",
+        "not_supported",
+        "removed_in_review"
+      ],
+      "title": "CellState",
+      "type": "string"
+    },
+    "CheckResult": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "$ref": "#/$defs/VerificationCheck"
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "None when the check could not be made. That never counts as passed.",
+          "title": "Passed"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "check",
+        "passed"
+      ],
+      "title": "CheckResult",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "pattern": "^cl-[0-9]{3}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClaimKind"
+        },
+        "text": {
+          "description": "One self-contained statement.",
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "description": "Empty only for the no-retrieval baseline E0.",
+          "items": {
+            "pattern": "^ev-[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "unconfirmed_reading": {
+          "default": false,
+          "description": "The claim rests on a value that only the vision model read from an image. Always shown with it.",
+          "title": "Unconfirmed Reading",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "claim_id",
+        "kind",
+        "text",
+        "evidence_ids"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimKind": {
+      "enum": [
+        "fact",
+        "number",
+        "comparison",
+        "limitation",
+        "visual",
+        "gap"
+      ],
+      "title": "ClaimKind",
+      "type": "string"
+    },
+    "ClaimVerdict": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "pattern": "^cl-[0-9]{3}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "label": {
+          "$ref": "#/$defs/VerdictLabel"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/CheckResult"
+          },
+          "minItems": 1,
+          "title": "Checks",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "suggested_fix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggested Fix"
+        }
+      },
+      "required": [
+        "claim_id",
+        "label",
+        "checks",
+        "rationale"
+      ],
+      "title": "ClaimVerdict",
+      "type": "object"
+    },
+    "ComparisonCell": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "claim_id": {
+          "anyOf": [
+            {
+              "pattern": "^cl-[0-9]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set exactly when the cell shows a value.",
+          "title": "Claim Id"
+        },
+        "state": {
+          "$ref": "#/$defs/CellState",
+          "default": "value"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ComparisonCell",
+      "type": "object"
+    },
+    "ComparisonRow": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "paper_id": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "pattern": "^[A-Za-z0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paper Id"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/ComparisonCell"
+          },
+          "title": "Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "subject",
+        "cells"
+      ],
+      "title": "ComparisonRow",
+      "type": "object"
+    },
+    "ComparisonTable": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/ComparisonRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "columns",
+        "rows"
+      ],
+      "title": "ComparisonTable",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "text",
+        "table",
+        "figure"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "EvidenceRecord": {
+      "additionalProperties": false,
+      "description": "A passage, table or figure copied from one paper, with its exact location.\n\n``quote`` is always text that is printed in the PDF. For a figure it is the caption.\nWhat a VLM adds lives in ``interpretation`` so that the two can never be confused.",
+      "properties": {
+        "evidence_id": {
+          "pattern": "^ev-[0-9a-f]{16}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/SourceLocator"
+        },
+        "interpretation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VisualInterpretation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "evidence_id",
+        "paper_id",
+        "kind",
+        "quote",
+        "locator"
+      ],
+      "title": "EvidenceRecord",
+      "type": "object"
+    },
+    "PageRegion": {
+      "additionalProperties": false,
+      "description": "A place in the original PDF. ``page`` is the 1-based position in the file, which is what PDF viewers use.",
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "page_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page number printed by the publisher, e.g. '4380'.",
+          "title": "Page Label"
+        },
+        "bbox": {
+          "$ref": "#/$defs/BBox"
+        }
+      },
+      "required": [
+        "page",
+        "bbox"
+      ],
+      "title": "PageRegion",
+      "type": "object"
+    },
+    "ReadingCheck": {
+      "enum": [
+        "matched",
+        "printed",
+        "mismatched",
+        "unchecked"
+      ],
+      "title": "ReadingCheck",
+      "type": "string"
+    },
+    "ReportSection": {
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "pattern": "^cl-[0-9]{3}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Claim Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "heading",
+        "claim_ids"
+      ],
+      "title": "ReportSection",
+      "type": "object"
+    },
+    "ResearchReport": {
+      "additionalProperties": false,
+      "description": "The structured answer. The interface and the exporters render prose from it; nothing else is displayed.",
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/AnswerStatus"
+        },
+        "abstention_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why there is no answer or, when partial, what the evidence does not cover.",
+          "title": "Abstention Reason"
+        },
+        "claims": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "verdicts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ClaimVerdict"
+          },
+          "title": "Verdicts",
+          "type": "array"
+        },
+        "sections": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ReportSection"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "tables": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ComparisonTable"
+          },
+          "title": "Tables",
+          "type": "array"
+        },
+        "visuals": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/VisualExplanation"
+          },
+          "title": "Visuals",
+          "type": "array"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceRecord"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "left_out": {
+          "default": 0,
+          "description": "Drafted statements that are not shown, for whatever reason.",
+          "minimum": 0,
+          "title": "Left Out",
+          "type": "integer"
+        },
+        "notes": {
+          "default": [],
+          "description": "What else the reader has to know, such as parts not searched.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Share of claims labelled supported, when verified.",
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "question",
+        "status"
+      ],
+      "title": "ResearchReport",
+      "type": "object"
+    },
+    "SourceLocator": {
+      "additionalProperties": false,
+      "description": "Everything the interface needs to open the original PDF at the right place.",
+      "properties": {
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/PageRegion"
+          },
+          "minItems": 1,
+          "title": "Regions",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "section_path": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "pattern": "^[A-Za-z0-9]+-c\\d{4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chunk Id"
+        }
+      },
+      "required": [
+        "paper_id",
+        "element_id",
+        "regions"
+      ],
+      "title": "SourceLocator",
+      "type": "object"
+    },
+    "VerdictLabel": {
+      "enum": [
+        "supported",
+        "partial",
+        "unsupported",
+        "contradicted"
+      ],
+      "title": "VerdictLabel",
+      "type": "string"
+    },
+    "VerificationCheck": {
+      "enum": [
+        "citation_exists",
+        "quote_in_source",
+        "numbers_in_evidence",
+        "entailment"
+      ],
+      "title": "VerificationCheck",
+      "type": "string"
+    },
+    "VisualExplanation": {
+      "additionalProperties": false,
+      "properties": {
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "pattern": "^cl-[0-9]{3}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Claim Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "element_id",
+        "claim_ids"
+      ],
+      "title": "VisualExplanation",
+      "type": "object"
+    },
+    "VisualInterpretation": {
+      "additionalProperties": false,
+      "description": "VLM output about one figure or table. Derived content: it never replaces ``quote``.",
+      "properties": {
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_sha": {
+          "title": "Prompt Sha",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "readings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/VisualReading"
+          },
+          "title": "Readings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "element_id",
+        "model",
+        "prompt_sha",
+        "description"
+      ],
+      "title": "VisualInterpretation",
+      "type": "object"
+    },
+    "VisualReading": {
+      "additionalProperties": false,
+      "description": "One value or label a VLM says it can see in a figure or table.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "check": {
+          "$ref": "#/$defs/ReadingCheck",
+          "default": "unchecked"
+        },
+        "matched_element_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matched Element Id"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "VisualReading",
+      "type": "object"
+    }
+  }
+}

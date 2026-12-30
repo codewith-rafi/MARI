@@ -1,0 +1,3184 @@
+{
+  "$defs": {
+    "AgentRole": {
+      "enum": [
+        "planner",
+        "evidence",
+        "multimodal",
+        "synthesis",
+        "verification",
+        "single_agent",
+        "system"
+      ],
+      "title": "AgentRole",
+      "type": "string"
+    },
+    "AnswerStatus": {
+      "enum": [
+        "answered",
+        "partial",
+        "abstained"
+      ],
+      "title": "AnswerStatus",
+      "type": "string"
+    },
+    "ApiError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ApiError",
+      "type": "object"
+    },
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Rectangle on the page as shown to a reader: fractions of width/height, origin at the top left.",
+      "properties": {
+        "x0": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X0",
+          "type": "number"
+        },
+        "y0": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y0",
+          "type": "number"
+        },
+        "x1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X1",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "CellState": {
+      "enum": [
+        "value",
+        "not_reported",
+        "not_supported",
+        "removed_in_review"
+      ],
+      "title": "CellState",
+      "type": "string"
+    },
+    "CheckResult": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "$ref": "#/$defs/VerificationCheck"
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "None when the check could not be made. That never counts as passed.",
+          "title": "Passed"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "check",
+        "passed"
+      ],
+      "title": "CheckResult",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "pattern": "^cl-[0-9]{3}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClaimKind"
+        },
+        "text": {
+          "description": "One self-contained statement.",
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "description": "Empty only for the no-retrieval baseline E0.",
+          "items": {
+            "pattern": "^ev-[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "unconfirmed_reading": {
+          "default": false,
+          "description": "The claim rests on a value that only the vision model read from an image. Always shown with it.",
+          "title": "Unconfirmed Reading",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "claim_id",
+        "kind",
+        "text",
+        "evidence_ids"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimEdit": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "pattern": "^cl-[0-9]{3}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "keep",
+            "remove",
+            "rewrite"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        }
+      },
+      "required": [
+        "claim_id",
+        "action"
+      ],
+      "title": "ClaimEdit",
+      "type": "object"
+    },
+    "ClaimKind": {
+      "enum": [
+        "fact",
+        "number",
+        "comparison",
+        "limitation",
+        "visual",
+        "gap"
+      ],
+      "title": "ClaimKind",
+      "type": "string"
+    },
+    "ClaimVerdict": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "pattern": "^cl-[0-9]{3}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "label": {
+          "$ref": "#/$defs/VerdictLabel"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/CheckResult"
+          },
+          "minItems": 1,
+          "title": "Checks",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "suggested_fix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggested Fix"
+        }
+      },
+      "required": [
+        "claim_id",
+        "label",
+        "checks",
+        "rationale"
+      ],
+      "title": "ClaimVerdict",
+      "type": "object"
+    },
+    "ComparisonCell": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "claim_id": {
+          "anyOf": [
+            {
+              "pattern": "^cl-[0-9]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set exactly when the cell shows a value.",
+          "title": "Claim Id"
+        },
+        "state": {
+          "$ref": "#/$defs/CellState",
+          "default": "value"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ComparisonCell",
+      "type": "object"
+    },
+    "ComparisonRow": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "paper_id": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "pattern": "^[A-Za-z0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paper Id"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/ComparisonCell"
+          },
+          "title": "Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "subject",
+        "cells"
+      ],
+      "title": "ComparisonRow",
+      "type": "object"
+    },
+    "ComparisonTable": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/ComparisonRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "columns",
+        "rows"
+      ],
+      "title": "ComparisonTable",
+      "type": "object"
+    },
+    "CreateRunRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "maxLength": 2000,
+          "minLength": 5,
+          "title": "Question",
+          "type": "string"
+        },
+        "paper_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 40,
+                "pattern": "^[A-Za-z0-9]+$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Restrict the run to these papers.",
+          "title": "Paper Ids"
+        },
+        "experiment_id": {
+          "default": "E6",
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "require_review": {
+          "default": false,
+          "title": "Require Review",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "title": "CreateRunRequest",
+      "type": "object"
+    },
+    "DocumentElement": {
+      "additionalProperties": false,
+      "description": "One block of a paper in reading order. ``text`` is text printed in the PDF, never model output.",
+      "properties": {
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ElementKind"
+        },
+        "order": {
+          "minimum": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "region": {
+          "$ref": "#/$defs/PageRegion"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        },
+        "section_path": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Normalised label: 'Figure 2', 'Table S1'.",
+          "title": "Label"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "caption_region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageRegion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "footnote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Footnote"
+        },
+        "image_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Crop, relative to the paper's directory.",
+          "title": "Image Path"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TableData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "continues_previous": {
+          "default": false,
+          "title": "Continues Previous",
+          "type": "boolean"
+        },
+        "text_match": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Share of this element's words also found by PyMuPDF inside the same region.",
+          "title": "Text Match"
+        }
+      },
+      "required": [
+        "element_id",
+        "paper_id",
+        "kind",
+        "order",
+        "region"
+      ],
+      "title": "DocumentElement",
+      "type": "object"
+    },
+    "DraftReport": {
+      "additionalProperties": false,
+      "description": "Synthesis output. The full report is assembled from it by a deterministic node.",
+      "properties": {
+        "claims": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "sections": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ReportSection"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "tables": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ComparisonTable"
+          },
+          "title": "Tables",
+          "type": "array"
+        },
+        "abstain": {
+          "default": false,
+          "title": "Abstain",
+          "type": "boolean"
+        },
+        "abstention_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Without ``abstain``: the part of the question that the evidence does not answer.",
+          "title": "Abstention Reason"
+        },
+        "left_out": {
+          "default": 0,
+          "description": "Statements taken out because the papers do not support them.",
+          "minimum": 0,
+          "title": "Left Out",
+          "type": "integer"
+        },
+        "over_limit": {
+          "default": 0,
+          "description": "Statements beyond the largest number an answer may have.",
+          "minimum": 0,
+          "title": "Over Limit",
+          "type": "integer"
+        },
+        "notes": {
+          "default": [],
+          "description": "Parts of the system that did not work while searching.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "DraftReport",
+      "type": "object"
+    },
+    "EdgeStatus": {
+      "enum": [
+        "candidate",
+        "verified",
+        "rejected"
+      ],
+      "title": "EdgeStatus",
+      "type": "string"
+    },
+    "ElementKind": {
+      "enum": [
+        "title",
+        "heading",
+        "paragraph",
+        "list",
+        "equation",
+        "code",
+        "figure",
+        "table",
+        "footnote",
+        "reference",
+        "furniture"
+      ],
+      "title": "ElementKind",
+      "type": "string"
+    },
+    "EntityType": {
+      "enum": [
+        "Paper",
+        "Author",
+        "Model",
+        "Dataset",
+        "Task",
+        "Metric",
+        "Finding"
+      ],
+      "title": "EntityType",
+      "type": "string"
+    },
+    "ErrorEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "description": "Also sent as the SSE id, so a client can resume with Last-Event-ID.",
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "type": {
+          "const": "error",
+          "default": "error",
+          "title": "Type",
+          "type": "string"
+        },
+        "error": {
+          "$ref": "#/$defs/RunError"
+        }
+      },
+      "required": [
+        "seq",
+        "run_id",
+        "at",
+        "error"
+      ],
+      "title": "ErrorEvent",
+      "type": "object"
+    },
+    "EventBase": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "description": "Also sent as the SSE id, so a client can resume with Last-Event-ID.",
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "run_id",
+        "at"
+      ],
+      "title": "EventBase",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "text",
+        "table",
+        "figure"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "EvidenceNeed": {
+      "enum": [
+        "text",
+        "table",
+        "figure",
+        "graph"
+      ],
+      "title": "EvidenceNeed",
+      "type": "string"
+    },
+    "EvidenceRecord": {
+      "additionalProperties": false,
+      "description": "A passage, table or figure copied from one paper, with its exact location.\n\n``quote`` is always text that is printed in the PDF. For a figure it is the caption.\nWhat a VLM adds lives in ``interpretation`` so that the two can never be confused.",
+      "properties": {
+        "evidence_id": {
+          "pattern": "^ev-[0-9a-f]{16}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/SourceLocator"
+        },
+        "interpretation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VisualInterpretation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "evidence_id",
+        "paper_id",
+        "kind",
+        "quote",
+        "locator"
+      ],
+      "title": "EvidenceRecord",
+      "type": "object"
+    },
+    "ExperimentOverview": {
+      "additionalProperties": false,
+      "properties": {
+        "experiments": {
+          "items": {
+            "$ref": "#/$defs/ExperimentSummary"
+          },
+          "title": "Experiments",
+          "type": "array"
+        },
+        "differences": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PairedDifference"
+          },
+          "title": "Differences",
+          "type": "array"
+        }
+      },
+      "required": [
+        "experiments"
+      ],
+      "title": "ExperimentOverview",
+      "type": "object"
+    },
+    "ExperimentSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "experiment_id": {
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "tests": {
+          "title": "Tests",
+          "type": "string"
+        },
+        "compare_with": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Compare With"
+        },
+        "questions_done": {
+          "title": "Questions Done",
+          "type": "integer"
+        },
+        "metrics": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MetricEstimate"
+          },
+          "title": "Metrics",
+          "type": "array"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "name",
+        "tests",
+        "compare_with",
+        "questions_done"
+      ],
+      "title": "ExperimentSummary",
+      "type": "object"
+    },
+    "ExtractionMethod": {
+      "enum": [
+        "metadata",
+        "llm"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "GraphEdge": {
+      "additionalProperties": false,
+      "description": "One relationship as stated by one paper. Two papers stating the same thing give two edges.",
+      "properties": {
+        "edge_id": {
+          "pattern": "^ed-[0-9a-f]{16}$",
+          "title": "Edge Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/RelationType"
+        },
+        "source_id": {
+          "maxLength": 160,
+          "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "target_id": {
+          "maxLength": 160,
+          "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^ev-[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MetricResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "method": {
+          "$ref": "#/$defs/ExtractionMethod"
+        },
+        "extractor": {
+          "description": "Model or script that produced the edge, with its version.",
+          "title": "Extractor",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EdgeStatus",
+          "default": "candidate"
+        },
+        "check_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Check Note"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "edge_id",
+        "type",
+        "source_id",
+        "target_id",
+        "paper_id",
+        "method",
+        "extractor"
+      ],
+      "title": "GraphEdge",
+      "type": "object"
+    },
+    "GraphEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": {
+          "maxLength": 160,
+          "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/EntityType"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "aliases": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "paper_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 40,
+            "pattern": "^[A-Za-z0-9]+$",
+            "type": "string"
+          },
+          "title": "Paper Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entity_id",
+        "type",
+        "name"
+      ],
+      "title": "GraphEntity",
+      "type": "object"
+    },
+    "GraphView": {
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/GraphEntity"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/GraphEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entities",
+        "edges"
+      ],
+      "title": "GraphView",
+      "type": "object"
+    },
+    "HealthResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/$defs/ServiceHealth"
+          },
+          "title": "Services",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ok",
+        "version",
+        "services"
+      ],
+      "title": "HealthResponse",
+      "type": "object"
+    },
+    "LLMUsage": {
+      "additionalProperties": false,
+      "description": "One model call.",
+      "properties": {
+        "call_id": {
+          "title": "Call Id",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/AgentRole"
+        },
+        "requested_model": {
+          "title": "Requested Model",
+          "type": "string"
+        },
+        "served_model": {
+          "description": "As returned by the provider: hosted names can move to new weights.",
+          "title": "Served Model",
+          "type": "string"
+        },
+        "system_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "System Fingerprint"
+        },
+        "prompt_name": {
+          "title": "Prompt Name",
+          "type": "string"
+        },
+        "prompt_sha": {
+          "title": "Prompt Sha",
+          "type": "string"
+        },
+        "input_tokens": {
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "cached_input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cached Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "reasoning_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Reasoning Tokens",
+          "type": "integer"
+        },
+        "images": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Images",
+          "type": "integer"
+        },
+        "latency_ms": {
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "number"
+        },
+        "cost_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Usd"
+        },
+        "attempts": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "call_id",
+        "role",
+        "requested_model",
+        "served_model",
+        "prompt_name",
+        "prompt_sha",
+        "input_tokens",
+        "output_tokens",
+        "latency_ms",
+        "started_at"
+      ],
+      "title": "LLMUsage",
+      "type": "object"
+    },
+    "MetricEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "group": {
+          "default": "all",
+          "title": "Group",
+          "type": "string"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "ci_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ci Low"
+        },
+        "ci_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ci High"
+        }
+      },
+      "required": [
+        "metric",
+        "n",
+        "value"
+      ],
+      "title": "MetricEstimate",
+      "type": "object"
+    },
+    "MetricResult": {
+      "additionalProperties": false,
+      "description": "A reported number and the conditions under which it holds. Numbers without these are not comparable.",
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "raw_text": {
+          "description": "The value exactly as printed, e.g. '0.81 (0.79, 0.83)'.",
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "dataset_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dataset Id"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        },
+        "split": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Split"
+        }
+      },
+      "required": [
+        "value",
+        "raw_text"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    },
+    "PageContent": {
+      "additionalProperties": false,
+      "description": "For the 'show what was parsed' overlay next to the original page.",
+      "properties": {
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "page": {
+          "$ref": "#/$defs/PageInfo"
+        },
+        "elements": {
+          "items": {
+            "$ref": "#/$defs/DocumentElement"
+          },
+          "title": "Elements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paper_id",
+        "page",
+        "elements"
+      ],
+      "title": "PageContent",
+      "type": "object"
+    },
+    "PageInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "page_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Label"
+        },
+        "width_pt": {
+          "exclusiveMinimum": 0,
+          "title": "Width Pt",
+          "type": "number"
+        },
+        "height_pt": {
+          "exclusiveMinimum": 0,
+          "title": "Height Pt",
+          "type": "number"
+        },
+        "word_count": {
+          "minimum": 0,
+          "title": "Word Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "page",
+        "width_pt",
+        "height_pt",
+        "word_count"
+      ],
+      "title": "PageInfo",
+      "type": "object"
+    },
+    "PageRegion": {
+      "additionalProperties": false,
+      "description": "A place in the original PDF. ``page`` is the 1-based position in the file, which is what PDF viewers use.",
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "page_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page number printed by the publisher, e.g. '4380'.",
+          "title": "Page Label"
+        },
+        "bbox": {
+          "$ref": "#/$defs/BBox"
+        }
+      },
+      "required": [
+        "page",
+        "bbox"
+      ],
+      "title": "PageRegion",
+      "type": "object"
+    },
+    "PairedDifference": {
+      "additionalProperties": false,
+      "description": "Paired bootstrap over questions: ``experiment_id`` minus ``baseline_id``.",
+      "properties": {
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "experiment_id": {
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "baseline_id": {
+          "title": "Baseline Id",
+          "type": "string"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "difference": {
+          "title": "Difference",
+          "type": "number"
+        },
+        "ci_low": {
+          "title": "Ci Low",
+          "type": "number"
+        },
+        "ci_high": {
+          "title": "Ci High",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metric",
+        "experiment_id",
+        "baseline_id",
+        "n",
+        "difference",
+        "ci_low",
+        "ci_high"
+      ],
+      "title": "PairedDifference",
+      "type": "object"
+    },
+    "PaperDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "authors": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Authors",
+          "type": "array"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        },
+        "journal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Journal"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "pages": {
+          "title": "Pages",
+          "type": "integer"
+        },
+        "figures": {
+          "title": "Figures",
+          "type": "integer"
+        },
+        "tables": {
+          "title": "Tables",
+          "type": "integer"
+        },
+        "landing_page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Landing Page"
+        },
+        "derivatives_allowed": {
+          "default": true,
+          "title": "Derivatives Allowed",
+          "type": "boolean"
+        },
+        "page_info": {
+          "items": {
+            "$ref": "#/$defs/PageInfo"
+          },
+          "title": "Page Info",
+          "type": "array"
+        },
+        "visuals": {
+          "items": {
+            "$ref": "#/$defs/DocumentElement"
+          },
+          "title": "Visuals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paper_id",
+        "title",
+        "license",
+        "pages",
+        "figures",
+        "tables",
+        "page_info",
+        "visuals"
+      ],
+      "title": "PaperDetail",
+      "type": "object"
+    },
+    "PaperList": {
+      "additionalProperties": false,
+      "properties": {
+        "papers": {
+          "items": {
+            "$ref": "#/$defs/PaperSummary"
+          },
+          "title": "Papers",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "papers",
+        "total"
+      ],
+      "title": "PaperList",
+      "type": "object"
+    },
+    "PaperSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "authors": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Authors",
+          "type": "array"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        },
+        "journal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Journal"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "pages": {
+          "title": "Pages",
+          "type": "integer"
+        },
+        "figures": {
+          "title": "Figures",
+          "type": "integer"
+        },
+        "tables": {
+          "title": "Tables",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "paper_id",
+        "title",
+        "license",
+        "pages",
+        "figures",
+        "tables"
+      ],
+      "title": "PaperSummary",
+      "type": "object"
+    },
+    "PlanEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "description": "Also sent as the SSE id, so a client can resume with Last-Event-ID.",
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "type": {
+          "const": "plan",
+          "default": "plan",
+          "title": "Type",
+          "type": "string"
+        },
+        "plan": {
+          "$ref": "#/$defs/ResearchPlan"
+        }
+      },
+      "required": [
+        "seq",
+        "run_id",
+        "at",
+        "plan"
+      ],
+      "title": "PlanEvent",
+      "type": "object"
+    },
+    "ReadingCheck": {
+      "enum": [
+        "matched",
+        "printed",
+        "mismatched",
+        "unchecked"
+      ],
+      "title": "ReadingCheck",
+      "type": "string"
+    },
+    "RelationType": {
+      "enum": [
+        "AUTHORED_BY",
+        "USES_MODEL",
+        "TRAINED_ON",
+        "EVALUATED_ON",
+        "REPORTS_METRIC",
+        "ADDRESSES_TASK",
+        "CITES",
+        "COMPARES_WITH",
+        "STATES_FINDING",
+        "ABOUT"
+      ],
+      "title": "RelationType",
+      "type": "string"
+    },
+    "ReportEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "description": "Also sent as the SSE id, so a client can resume with Last-Event-ID.",
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "type": {
+          "const": "report",
+          "default": "report",
+          "title": "Type",
+          "type": "string"
+        },
+        "report": {
+          "$ref": "#/$defs/ResearchReport"
+        }
+      },
+      "required": [
+        "seq",
+        "run_id",
+        "at",
+        "report"
+      ],
+      "title": "ReportEvent",
+      "type": "object"
+    },
+    "ReportSection": {
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "pattern": "^cl-[0-9]{3}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Claim Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "heading",
+        "claim_ids"
+      ],
+      "title": "ReportSection",
+      "type": "object"
+    },
+    "ResearchPlan": {
+      "additionalProperties": false,
+      "description": "Planner output.",
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "sub_questions": {
+          "items": {
+            "$ref": "#/$defs/SubQuestion"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Sub Questions",
+          "type": "array"
+        },
+        "comparison_columns": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Comparison Columns",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question",
+        "sub_questions",
+        "rationale"
+      ],
+      "title": "ResearchPlan",
+      "type": "object"
+    },
+    "ResearchReport": {
+      "additionalProperties": false,
+      "description": "The structured answer. The interface and the exporters render prose from it; nothing else is displayed.",
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/AnswerStatus"
+        },
+        "abstention_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why there is no answer or, when partial, what the evidence does not cover.",
+          "title": "Abstention Reason"
+        },
+        "claims": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "verdicts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ClaimVerdict"
+          },
+          "title": "Verdicts",
+          "type": "array"
+        },
+        "sections": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ReportSection"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "tables": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ComparisonTable"
+          },
+          "title": "Tables",
+          "type": "array"
+        },
+        "visuals": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/VisualExplanation"
+          },
+          "title": "Visuals",
+          "type": "array"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceRecord"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "left_out": {
+          "default": 0,
+          "description": "Drafted statements that are not shown, for whatever reason.",
+          "minimum": 0,
+          "title": "Left Out",
+          "type": "integer"
+        },
+        "notes": {
+          "default": [],
+          "description": "What else the reader has to know, such as parts not searched.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Share of claims labelled supported, when verified.",
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "question",
+        "status"
+      ],
+      "title": "ResearchReport",
+      "type": "object"
+    },
+    "ReviewAction": {
+      "enum": [
+        "approve",
+        "revise",
+        "reject"
+      ],
+      "title": "ReviewAction",
+      "type": "string"
+    },
+    "ReviewRequest": {
+      "additionalProperties": false,
+      "description": "Accepted only while the run is ``awaiting_review``.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ReviewAction"
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        },
+        "edits": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ClaimEdit"
+          },
+          "title": "Edits",
+          "type": "array"
+        },
+        "draft_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The version the person saw. Another current version is refused with 409.",
+          "title": "Draft Version"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "ReviewRequest",
+      "type": "object"
+    },
+    "RunDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "experiment_id": {
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "totals": {
+          "$ref": "#/$defs/RunTotals",
+          "default": {
+            "llm_calls": 0,
+            "tool_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": null,
+            "latency_ms": 0.0
+          }
+        },
+        "answer_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnswerStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None until there is a report."
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearchPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearchReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunManifest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "usage": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LLMUsage"
+          },
+          "title": "Usage",
+          "type": "array"
+        },
+        "tool_calls": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ToolCallRecord"
+          },
+          "title": "Tool Calls",
+          "type": "array"
+        },
+        "errors": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RunError"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "draft_version": {
+          "default": 0,
+          "description": "Grows with every draft. A review names the one it is about.",
+          "title": "Draft Version",
+          "type": "integer"
+        },
+        "first_draft": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DraftReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "As written, before any check or revision."
+        },
+        "first_verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The verdicts on ``first_draft``."
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The last verdicts, including those on statements that were left out."
+        },
+        "evidence_shown": {
+          "default": [],
+          "description": "What the writer of the answer saw, in order.",
+          "items": {
+            "pattern": "^ev-[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "title": "Evidence Shown",
+          "type": "array"
+        },
+        "shared_draft_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set when two conditions continue from one draft.",
+          "title": "Shared Draft Id"
+        }
+      },
+      "required": [
+        "run_id",
+        "question",
+        "experiment_id",
+        "status",
+        "created_at"
+      ],
+      "title": "RunDetail",
+      "type": "object"
+    },
+    "RunError": {
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "title": "Node",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "recovered": {
+          "title": "Recovered",
+          "type": "boolean"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node",
+        "code",
+        "message",
+        "recovered",
+        "at"
+      ],
+      "title": "RunError",
+      "type": "object"
+    },
+    "RunList": {
+      "additionalProperties": false,
+      "properties": {
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/RunSummary"
+          },
+          "title": "Runs",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "runs",
+        "total"
+      ],
+      "title": "RunList",
+      "type": "object"
+    },
+    "RunManifest": {
+      "additionalProperties": false,
+      "description": "Everything needed to say exactly what produced a result.",
+      "properties": {
+        "experiment_id": {
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "config_hash": {
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "corpus_version": {
+          "title": "Corpus Version",
+          "type": "string"
+        },
+        "corpus_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Corpus Sha256",
+          "type": "string"
+        },
+        "index_version": {
+          "title": "Index Version",
+          "type": "string"
+        },
+        "graph_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Graph Version"
+        },
+        "llm": {
+          "title": "Llm",
+          "type": "string"
+        },
+        "vlm": {
+          "title": "Vlm",
+          "type": "string"
+        },
+        "text_embedding": {
+          "title": "Text Embedding",
+          "type": "string"
+        },
+        "reranker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reranker"
+        },
+        "visual_embedding": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Embedding"
+        },
+        "prompt_hashes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Prompt Hashes",
+          "type": "object"
+        },
+        "code_version": {
+          "description": "Hash of the program's source files.",
+          "title": "Code Version",
+          "type": "string"
+        },
+        "visual_index_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Index Version"
+        },
+        "chunking": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Which rule cut the text into passages.",
+          "title": "Chunking"
+        },
+        "model_settings": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Temperature, thinking mode, output limit and similar, for the LLM and the VLM.",
+          "title": "Model Settings",
+          "type": "object"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "config_hash",
+        "corpus_version",
+        "corpus_sha256",
+        "index_version",
+        "llm",
+        "vlm",
+        "text_embedding",
+        "code_version"
+      ],
+      "title": "RunManifest",
+      "type": "object"
+    },
+    "RunStatus": {
+      "enum": [
+        "queued",
+        "running",
+        "awaiting_review",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "RunSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "experiment_id": {
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "totals": {
+          "$ref": "#/$defs/RunTotals",
+          "default": {
+            "llm_calls": 0,
+            "tool_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": null,
+            "latency_ms": 0.0
+          }
+        },
+        "answer_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnswerStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None until there is a report."
+        }
+      },
+      "required": [
+        "run_id",
+        "question",
+        "experiment_id",
+        "status",
+        "created_at"
+      ],
+      "title": "RunSummary",
+      "type": "object"
+    },
+    "RunTotals": {
+      "additionalProperties": false,
+      "properties": {
+        "llm_calls": {
+          "default": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "tool_calls": {
+          "default": 0,
+          "title": "Tool Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "cost_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Usd"
+        },
+        "latency_ms": {
+          "default": 0,
+          "title": "Latency Ms",
+          "type": "number"
+        }
+      },
+      "title": "RunTotals",
+      "type": "object"
+    },
+    "ServiceHealth": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "name",
+        "ok"
+      ],
+      "title": "ServiceHealth",
+      "type": "object"
+    },
+    "SourceLocator": {
+      "additionalProperties": false,
+      "description": "Everything the interface needs to open the original PDF at the right place.",
+      "properties": {
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/PageRegion"
+          },
+          "minItems": 1,
+          "title": "Regions",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "section_path": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "pattern": "^[A-Za-z0-9]+-c\\d{4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chunk Id"
+        }
+      },
+      "required": [
+        "paper_id",
+        "element_id",
+        "regions"
+      ],
+      "title": "SourceLocator",
+      "type": "object"
+    },
+    "StatusEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "description": "Also sent as the SSE id, so a client can resume with Last-Event-ID.",
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "type": {
+          "const": "status",
+          "default": "status",
+          "title": "Type",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        }
+      },
+      "required": [
+        "seq",
+        "run_id",
+        "at",
+        "status"
+      ],
+      "title": "StatusEvent",
+      "type": "object"
+    },
+    "StepEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "description": "Also sent as the SSE id, so a client can resume with Last-Event-ID.",
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "type": {
+          "const": "step",
+          "default": "step",
+          "title": "Type",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/AgentRole"
+        },
+        "node": {
+          "title": "Node",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "started",
+            "finished",
+            "retrying",
+            "failed"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "sub_question_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sub Question Id"
+        },
+        "message": {
+          "default": "",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "run_id",
+        "at",
+        "role",
+        "node",
+        "state"
+      ],
+      "title": "StepEvent",
+      "type": "object"
+    },
+    "SubQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "sub_question_id": {
+          "pattern": "^sq-[0-9]{2}$",
+          "title": "Sub Question Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "needs": {
+          "items": {
+            "$ref": "#/$defs/EvidenceNeed"
+          },
+          "minItems": 1,
+          "title": "Needs",
+          "type": "array"
+        },
+        "search_queries": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Search Queries",
+          "type": "array"
+        },
+        "entity_names": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Names",
+          "type": "array"
+        },
+        "paper_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 40,
+                "pattern": "^[A-Za-z0-9]+$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paper Ids"
+        },
+        "depends_on": {
+          "default": [],
+          "items": {
+            "pattern": "^sq-[0-9]{2}$",
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sub_question_id",
+        "text",
+        "needs",
+        "search_queries"
+      ],
+      "title": "SubQuestion",
+      "type": "object"
+    },
+    "TableCell": {
+      "additionalProperties": false,
+      "properties": {
+        "row": {
+          "minimum": 0,
+          "title": "Row",
+          "type": "integer"
+        },
+        "col": {
+          "minimum": 0,
+          "title": "Col",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "row_span": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Row Span",
+          "type": "integer"
+        },
+        "col_span": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Col Span",
+          "type": "integer"
+        },
+        "is_header": {
+          "default": false,
+          "title": "Is Header",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "row",
+        "col",
+        "text"
+      ],
+      "title": "TableCell",
+      "type": "object"
+    },
+    "TableData": {
+      "additionalProperties": false,
+      "description": "``cells`` is empty when the parser found the table but could not recover its grid.",
+      "properties": {
+        "n_rows": {
+          "minimum": 0,
+          "title": "N Rows",
+          "type": "integer"
+        },
+        "n_cols": {
+          "minimum": 0,
+          "title": "N Cols",
+          "type": "integer"
+        },
+        "cells": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TableCell"
+          },
+          "title": "Cells",
+          "type": "array"
+        },
+        "html": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Html"
+        }
+      },
+      "required": [
+        "n_rows",
+        "n_cols"
+      ],
+      "title": "TableData",
+      "type": "object"
+    },
+    "ToolCallRecord": {
+      "additionalProperties": false,
+      "description": "One MCP tool call, successful or not.",
+      "properties": {
+        "call_id": {
+          "title": "Call Id",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/AgentRole"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": true,
+          "title": "Arguments",
+          "type": "object"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Code"
+        },
+        "attempts": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "latency_ms": {
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "number"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "call_id",
+        "role",
+        "tool",
+        "arguments",
+        "ok",
+        "latency_ms",
+        "started_at"
+      ],
+      "title": "ToolCallRecord",
+      "type": "object"
+    },
+    "ToolEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "description": "Also sent as the SSE id, so a client can resume with Last-Event-ID.",
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "type": {
+          "const": "tool",
+          "default": "tool",
+          "title": "Type",
+          "type": "string"
+        },
+        "call": {
+          "$ref": "#/$defs/ToolCallRecord"
+        }
+      },
+      "required": [
+        "seq",
+        "run_id",
+        "at",
+        "call"
+      ],
+      "title": "ToolEvent",
+      "type": "object"
+    },
+    "VerdictLabel": {
+      "enum": [
+        "supported",
+        "partial",
+        "unsupported",
+        "contradicted"
+      ],
+      "title": "VerdictLabel",
+      "type": "string"
+    },
+    "VerificationCheck": {
+      "enum": [
+        "citation_exists",
+        "quote_in_source",
+        "numbers_in_evidence",
+        "entailment"
+      ],
+      "title": "VerificationCheck",
+      "type": "string"
+    },
+    "VerificationResult": {
+      "additionalProperties": false,
+      "description": "Verification output. ``revise`` lists the claims to send back to Synthesis.",
+      "properties": {
+        "verdicts": {
+          "items": {
+            "$ref": "#/$defs/ClaimVerdict"
+          },
+          "title": "Verdicts",
+          "type": "array"
+        },
+        "revise": {
+          "default": [],
+          "items": {
+            "pattern": "^cl-[0-9]{3}$",
+            "type": "string"
+          },
+          "title": "Revise",
+          "type": "array"
+        }
+      },
+      "required": [
+        "verdicts"
+      ],
+      "title": "VerificationResult",
+      "type": "object"
+    },
+    "VisualExplanation": {
+      "additionalProperties": false,
+      "properties": {
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "pattern": "^cl-[0-9]{3}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Claim Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "element_id",
+        "claim_ids"
+      ],
+      "title": "VisualExplanation",
+      "type": "object"
+    },
+    "VisualInterpretation": {
+      "additionalProperties": false,
+      "description": "VLM output about one figure or table. Derived content: it never replaces ``quote``.",
+      "properties": {
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_sha": {
+          "title": "Prompt Sha",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "readings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/VisualReading"
+          },
+          "title": "Readings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "element_id",
+        "model",
+        "prompt_sha",
+        "description"
+      ],
+      "title": "VisualInterpretation",
+      "type": "object"
+    },
+    "VisualReading": {
+      "additionalProperties": false,
+      "description": "One value or label a VLM says it can see in a figure or table.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "check": {
+          "$ref": "#/$defs/ReadingCheck",
+          "default": "unchecked"
+        },
+        "matched_element_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matched Element Id"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "VisualReading",
+      "type": "object"
+    }
+  }
+}

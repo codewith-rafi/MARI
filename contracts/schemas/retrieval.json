@@ -1,0 +1,714 @@
+{
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Rectangle on the page as shown to a reader: fractions of width/height, origin at the top left.",
+      "properties": {
+        "x0": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X0",
+          "type": "number"
+        },
+        "y0": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y0",
+          "type": "number"
+        },
+        "x1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X1",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "Chunk": {
+      "additionalProperties": false,
+      "description": "The unit of text retrieval. Every character except separators is covered by exactly one span.",
+      "properties": {
+        "chunk_id": {
+          "maxLength": 60,
+          "pattern": "^[A-Za-z0-9]+-c\\d{4}$",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ChunkKind"
+        },
+        "order": {
+          "minimum": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "section_path": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "token_count": {
+          "minimum": 1,
+          "title": "Token Count",
+          "type": "integer"
+        },
+        "spans": {
+          "items": {
+            "$ref": "#/$defs/ChunkSpan"
+          },
+          "minItems": 1,
+          "title": "Spans",
+          "type": "array"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "paper_id",
+        "kind",
+        "order",
+        "text",
+        "token_count",
+        "spans"
+      ],
+      "title": "Chunk",
+      "type": "object"
+    },
+    "ChunkKind": {
+      "enum": [
+        "text",
+        "caption",
+        "table_text"
+      ],
+      "title": "ChunkKind",
+      "type": "string"
+    },
+    "ChunkSpan": {
+      "additionalProperties": false,
+      "description": "Maps ``chunk.text[start:end]`` back to the element and page it was copied from.",
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "region": {
+          "$ref": "#/$defs/PageRegion"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "element_id",
+        "region"
+      ],
+      "title": "ChunkSpan",
+      "type": "object"
+    },
+    "DocumentElement": {
+      "additionalProperties": false,
+      "description": "One block of a paper in reading order. ``text`` is text printed in the PDF, never model output.",
+      "properties": {
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ElementKind"
+        },
+        "order": {
+          "minimum": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "region": {
+          "$ref": "#/$defs/PageRegion"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        },
+        "section_path": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Normalised label: 'Figure 2', 'Table S1'.",
+          "title": "Label"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "caption_region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageRegion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "footnote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Footnote"
+        },
+        "image_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Crop, relative to the paper's directory.",
+          "title": "Image Path"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TableData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "continues_previous": {
+          "default": false,
+          "title": "Continues Previous",
+          "type": "boolean"
+        },
+        "text_match": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Share of this element's words also found by PyMuPDF inside the same region.",
+          "title": "Text Match"
+        }
+      },
+      "required": [
+        "element_id",
+        "paper_id",
+        "kind",
+        "order",
+        "region"
+      ],
+      "title": "DocumentElement",
+      "type": "object"
+    },
+    "ElementKind": {
+      "enum": [
+        "title",
+        "heading",
+        "paragraph",
+        "list",
+        "equation",
+        "code",
+        "figure",
+        "table",
+        "footnote",
+        "reference",
+        "furniture"
+      ],
+      "title": "ElementKind",
+      "type": "string"
+    },
+    "PageRegion": {
+      "additionalProperties": false,
+      "description": "A place in the original PDF. ``page`` is the 1-based position in the file, which is what PDF viewers use.",
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "page_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page number printed by the publisher, e.g. '4380'.",
+          "title": "Page Label"
+        },
+        "bbox": {
+          "$ref": "#/$defs/BBox"
+        }
+      },
+      "required": [
+        "page",
+        "bbox"
+      ],
+      "title": "PageRegion",
+      "type": "object"
+    },
+    "RankedIds": {
+      "additionalProperties": false,
+      "description": "Compact form used by retrieval metrics.",
+      "properties": {
+        "chunk_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 60,
+            "pattern": "^[A-Za-z0-9]+-c\\d{4}$",
+            "type": "string"
+          },
+          "title": "Chunk Ids",
+          "type": "array"
+        },
+        "element_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+            "type": "string"
+          },
+          "title": "Element Ids",
+          "type": "array"
+        }
+      },
+      "title": "RankedIds",
+      "type": "object"
+    },
+    "RetrievalFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "paper_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 40,
+                "pattern": "^[A-Za-z0-9]+$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paper Ids"
+        },
+        "year_from": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year From"
+        },
+        "year_to": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year To"
+        }
+      },
+      "title": "RetrievalFilter",
+      "type": "object"
+    },
+    "RetrievalMode": {
+      "enum": [
+        "dense",
+        "hybrid"
+      ],
+      "title": "RetrievalMode",
+      "type": "string"
+    },
+    "RetrievalRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/RetrievalMode",
+          "default": "hybrid"
+        },
+        "rerank": {
+          "default": true,
+          "title": "Rerank",
+          "type": "boolean"
+        },
+        "top_k": {
+          "default": 10,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Top K",
+          "type": "integer"
+        },
+        "candidates": {
+          "default": 50,
+          "description": "Pool size before fusion and reranking.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Candidates",
+          "type": "integer"
+        },
+        "filter": {
+          "$ref": "#/$defs/RetrievalFilter",
+          "default": {
+            "paper_ids": null,
+            "year_from": null,
+            "year_to": null
+          }
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "RetrievalRequest",
+      "type": "object"
+    },
+    "RetrievedChunk": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "chunk": {
+          "$ref": "#/$defs/Chunk"
+        },
+        "scores": {
+          "$ref": "#/$defs/StageScores"
+        }
+      },
+      "required": [
+        "rank",
+        "chunk",
+        "scores"
+      ],
+      "title": "RetrievedChunk",
+      "type": "object"
+    },
+    "RetrievedVisual": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "element": {
+          "$ref": "#/$defs/DocumentElement"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rank",
+        "element",
+        "score"
+      ],
+      "title": "RetrievedVisual",
+      "type": "object"
+    },
+    "StageScores": {
+      "additionalProperties": false,
+      "description": "Kept for failure analysis: shows which stage found or lost a passage.",
+      "properties": {
+        "dense": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dense"
+        },
+        "bm25": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bm25"
+        },
+        "fused": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fused"
+        },
+        "rerank": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rerank"
+        }
+      },
+      "title": "StageScores",
+      "type": "object"
+    },
+    "TableCell": {
+      "additionalProperties": false,
+      "properties": {
+        "row": {
+          "minimum": 0,
+          "title": "Row",
+          "type": "integer"
+        },
+        "col": {
+          "minimum": 0,
+          "title": "Col",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "row_span": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Row Span",
+          "type": "integer"
+        },
+        "col_span": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Col Span",
+          "type": "integer"
+        },
+        "is_header": {
+          "default": false,
+          "title": "Is Header",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "row",
+        "col",
+        "text"
+      ],
+      "title": "TableCell",
+      "type": "object"
+    },
+    "TableData": {
+      "additionalProperties": false,
+      "description": "``cells`` is empty when the parser found the table but could not recover its grid.",
+      "properties": {
+        "n_rows": {
+          "minimum": 0,
+          "title": "N Rows",
+          "type": "integer"
+        },
+        "n_cols": {
+          "minimum": 0,
+          "title": "N Cols",
+          "type": "integer"
+        },
+        "cells": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TableCell"
+          },
+          "title": "Cells",
+          "type": "array"
+        },
+        "html": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Html"
+        }
+      },
+      "required": [
+        "n_rows",
+        "n_cols"
+      ],
+      "title": "TableData",
+      "type": "object"
+    },
+    "VisualSearchRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "kinds": {
+          "default": [
+            "figure",
+            "table"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Kinds",
+          "type": "array"
+        },
+        "top_k": {
+          "default": 5,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Top K",
+          "type": "integer"
+        },
+        "filter": {
+          "$ref": "#/$defs/RetrievalFilter",
+          "default": {
+            "paper_ids": null,
+            "year_from": null,
+            "year_to": null
+          }
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "VisualSearchRequest",
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Rectangle on the page as shown to a reader: fractions of width/height, origin at the top left.",
+      "properties": {
+        "x0": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X0",
+          "type": "number"
+        },
+        "y0": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y0",
+          "type": "number"
+        },
+        "x1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X1",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "text",
+        "table",
+        "figure"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "EvidenceRecord": {
+      "additionalProperties": false,
+      "description": "A passage, table or figure copied from one paper, with its exact location.\n\n``quote`` is always text that is printed in the PDF. For a figure it is the caption.\nWhat a VLM adds lives in ``interpretation`` so that the two can never be confused.",
+      "properties": {
+        "evidence_id": {
+          "pattern": "^ev-[0-9a-f]{16}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/SourceLocator"
+        },
+        "interpretation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VisualInterpretation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "evidence_id",
+        "paper_id",
+        "kind",
+        "quote",
+        "locator"
+      ],
+      "title": "EvidenceRecord",
+      "type": "object"
+    },
+    "PageRegion": {
+      "additionalProperties": false,
+      "description": "A place in the original PDF. ``page`` is the 1-based position in the file, which is what PDF viewers use.",
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "page_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page number printed by the publisher, e.g. '4380'.",
+          "title": "Page Label"
+        },
+        "bbox": {
+          "$ref": "#/$defs/BBox"
+        }
+      },
+      "required": [
+        "page",
+        "bbox"
+      ],
+      "title": "PageRegion",
+      "type": "object"
+    },
+    "ReadingCheck": {
+      "enum": [
+        "matched",
+        "printed",
+        "mismatched",
+        "unchecked"
+      ],
+      "title": "ReadingCheck",
+      "type": "string"
+    },
+    "SourceLocator": {
+      "additionalProperties": false,
+      "description": "Everything the interface needs to open the original PDF at the right place.",
+      "properties": {
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/PageRegion"
+          },
+          "minItems": 1,
+          "title": "Regions",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "section_path": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "pattern": "^[A-Za-z0-9]+-c\\d{4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chunk Id"
+        }
+      },
+      "required": [
+        "paper_id",
+        "element_id",
+        "regions"
+      ],
+      "title": "SourceLocator",
+      "type": "object"
+    },
+    "VisualInterpretation": {
+      "additionalProperties": false,
+      "description": "VLM output about one figure or table. Derived content: it never replaces ``quote``.",
+      "properties": {
+        "element_id": {
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_sha": {
+          "title": "Prompt Sha",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "readings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/VisualReading"
+          },
+          "title": "Readings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "element_id",
+        "model",
+        "prompt_sha",
+        "description"
+      ],
+      "title": "VisualInterpretation",
+      "type": "object"
+    },
+    "VisualReading": {
+      "additionalProperties": false,
+      "description": "One value or label a VLM says it can see in a figure or table.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "check": {
+          "$ref": "#/$defs/ReadingCheck",
+          "default": "unchecked"
+        },
+        "matched_element_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9]+-(p\\d{3}-b\\d{3}|(fig|tab)-[A-Za-z0-9-]+)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matched Element Id"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "VisualReading",
+      "type": "object"
+    }
+  }
+}

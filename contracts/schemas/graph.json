@@ -1,0 +1,361 @@
+{
+  "$defs": {
+    "EdgeStatus": {
+      "enum": [
+        "candidate",
+        "verified",
+        "rejected"
+      ],
+      "title": "EdgeStatus",
+      "type": "string"
+    },
+    "EntityType": {
+      "enum": [
+        "Paper",
+        "Author",
+        "Model",
+        "Dataset",
+        "Task",
+        "Metric",
+        "Finding"
+      ],
+      "title": "EntityType",
+      "type": "string"
+    },
+    "ExtractionMethod": {
+      "enum": [
+        "metadata",
+        "llm"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "GraphEdge": {
+      "additionalProperties": false,
+      "description": "One relationship as stated by one paper. Two papers stating the same thing give two edges.",
+      "properties": {
+        "edge_id": {
+          "pattern": "^ed-[0-9a-f]{16}$",
+          "title": "Edge Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/RelationType"
+        },
+        "source_id": {
+          "maxLength": 160,
+          "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "target_id": {
+          "maxLength": 160,
+          "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "paper_id": {
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^ev-[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MetricResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "method": {
+          "$ref": "#/$defs/ExtractionMethod"
+        },
+        "extractor": {
+          "description": "Model or script that produced the edge, with its version.",
+          "title": "Extractor",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EdgeStatus",
+          "default": "candidate"
+        },
+        "check_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Check Note"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "edge_id",
+        "type",
+        "source_id",
+        "target_id",
+        "paper_id",
+        "method",
+        "extractor"
+      ],
+      "title": "GraphEdge",
+      "type": "object"
+    },
+    "GraphEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": {
+          "maxLength": 160,
+          "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/EntityType"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "aliases": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "paper_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 40,
+            "pattern": "^[A-Za-z0-9]+$",
+            "type": "string"
+          },
+          "title": "Paper Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entity_id",
+        "type",
+        "name"
+      ],
+      "title": "GraphEntity",
+      "type": "object"
+    },
+    "GraphPath": {
+      "additionalProperties": false,
+      "description": "A connected chain returned by a graph query. ``edges[i]`` joins ``entities[i]`` and ``entities[i + 1]``.",
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/GraphEntity"
+          },
+          "minItems": 1,
+          "title": "Entities",
+          "type": "array"
+        },
+        "edges": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GraphEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entities"
+      ],
+      "title": "GraphPath",
+      "type": "object"
+    },
+    "GraphQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/GraphQueryKind"
+        },
+        "entity_ids": {
+          "items": {
+            "maxLength": 160,
+            "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Entity Ids",
+          "type": "array"
+        },
+        "relations": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RelationType"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relations"
+        },
+        "max_hops": {
+          "default": 2,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Max Hops",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "entity_ids"
+      ],
+      "title": "GraphQuery",
+      "type": "object"
+    },
+    "GraphQueryKind": {
+      "description": "The supported traversals. There is no free-form Cypher, so a prompt cannot reach the database.",
+      "enum": [
+        "neighbours",
+        "paths_between",
+        "models_on_dataset",
+        "results_for_metric",
+        "shared_datasets"
+      ],
+      "title": "GraphQueryKind",
+      "type": "string"
+    },
+    "MetricResult": {
+      "additionalProperties": false,
+      "description": "A reported number and the conditions under which it holds. Numbers without these are not comparable.",
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "raw_text": {
+          "description": "The value exactly as printed, e.g. '0.81 (0.79, 0.83)'.",
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "dataset_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dataset Id"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "pattern": "^(paper|author|model|dataset|task|metric|finding):[a-z0-9][a-z0-9._-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        },
+        "split": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Split"
+        }
+      },
+      "required": [
+        "value",
+        "raw_text"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    },
+    "RelationType": {
+      "enum": [
+        "AUTHORED_BY",
+        "USES_MODEL",
+        "TRAINED_ON",
+        "EVALUATED_ON",
+        "REPORTS_METRIC",
+        "ADDRESSES_TASK",
+        "CITES",
+        "COMPARES_WITH",
+        "STATES_FINDING",
+        "ABOUT"
+      ],
+      "title": "RelationType",
+      "type": "string"
+    }
+  }
+}

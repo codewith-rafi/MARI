@@ -1,0 +1,283 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "description": "Held equal across conditions so that no condition wins by reading or spending more.",
+      "properties": {
+        "max_evidence_tokens": {
+          "default": 8000,
+          "description": "Evidence shown to the writer of the answer.",
+          "minimum": 500,
+          "title": "Max Evidence Tokens",
+          "type": "integer"
+        },
+        "max_llm_calls": {
+          "default": 30,
+          "minimum": 1,
+          "title": "Max Llm Calls",
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "default": 80,
+          "description": "High enough that graph lookups never take the place of a search.",
+          "minimum": 0,
+          "title": "Max Tool Calls",
+          "type": "integer"
+        },
+        "max_total_tokens": {
+          "default": 200000,
+          "minimum": 1000,
+          "title": "Max Total Tokens",
+          "type": "integer"
+        },
+        "max_subquestions": {
+          "default": 5,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Max Subquestions",
+          "type": "integer"
+        },
+        "max_evidence_rounds": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Max Evidence Rounds",
+          "type": "integer"
+        },
+        "max_revisions": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Max Revisions",
+          "type": "integer"
+        },
+        "max_parallel": {
+          "default": 3,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Max Parallel",
+          "type": "integer"
+        },
+        "node_timeout_s": {
+          "default": 180,
+          "exclusiveMinimum": 0,
+          "title": "Node Timeout S",
+          "type": "number"
+        },
+        "tool_timeout_s": {
+          "default": 45,
+          "exclusiveMinimum": 0,
+          "title": "Tool Timeout S",
+          "type": "number"
+        },
+        "run_timeout_s": {
+          "default": 900,
+          "exclusiveMinimum": 0,
+          "title": "Run Timeout S",
+          "type": "number"
+        },
+        "tool_retries": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Tool Retries",
+          "type": "integer"
+        }
+      },
+      "title": "Budget",
+      "type": "object"
+    },
+    "ExperimentConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "experiment_id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{0,15}$",
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "tests": {
+          "description": "The question this condition answers.",
+          "title": "Tests",
+          "type": "string"
+        },
+        "compare_with": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The condition it is paired with in the analysis.",
+          "title": "Compare With"
+        },
+        "whole_system_against": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A second comparison, of everything added together. It may change several factors, so it says whether the whole helps, not which part does. Only one condition may have it.",
+          "title": "Whole System Against"
+        },
+        "factors": {
+          "$ref": "#/$defs/Factors"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget",
+          "default": {
+            "max_evidence_tokens": 8000,
+            "max_llm_calls": 30,
+            "max_tool_calls": 80,
+            "max_total_tokens": 200000,
+            "max_subquestions": 5,
+            "max_evidence_rounds": 2,
+            "max_revisions": 1,
+            "max_parallel": 3,
+            "node_timeout_s": 180.0,
+            "tool_timeout_s": 45.0,
+            "run_timeout_s": 900.0,
+            "tool_retries": 2
+          }
+        },
+        "retrieval": {
+          "$ref": "#/$defs/RetrievalSettings",
+          "default": {
+            "top_k": 10,
+            "candidates": 50,
+            "rrf_k": 60,
+            "visual_top_k": 5,
+            "graph_max_hops": 3,
+            "graph_limit": 20
+          }
+        },
+        "prompt_set": {
+          "default": "v1",
+          "title": "Prompt Set",
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "name",
+        "tests",
+        "factors"
+      ],
+      "title": "ExperimentConfig",
+      "type": "object"
+    },
+    "Factors": {
+      "additionalProperties": false,
+      "description": "What the experiment varies.",
+      "properties": {
+        "retrieval": {
+          "$ref": "#/$defs/RetrievalFactor"
+        },
+        "rerank": {
+          "default": false,
+          "title": "Rerank",
+          "type": "boolean"
+        },
+        "graph": {
+          "default": false,
+          "title": "Graph",
+          "type": "boolean"
+        },
+        "multimodal": {
+          "default": false,
+          "title": "Multimodal",
+          "type": "boolean"
+        },
+        "verification": {
+          "default": false,
+          "title": "Verification",
+          "type": "boolean"
+        },
+        "orchestration": {
+          "$ref": "#/$defs/Orchestration",
+          "default": "multi_agent"
+        }
+      },
+      "required": [
+        "retrieval"
+      ],
+      "title": "Factors",
+      "type": "object"
+    },
+    "Orchestration": {
+      "enum": [
+        "multi_agent",
+        "single_agent"
+      ],
+      "title": "Orchestration",
+      "type": "string"
+    },
+    "RetrievalFactor": {
+      "enum": [
+        "none",
+        "dense",
+        "hybrid"
+      ],
+      "title": "RetrievalFactor",
+      "type": "string"
+    },
+    "RetrievalSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "top_k": {
+          "default": 10,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Top K",
+          "type": "integer"
+        },
+        "candidates": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Candidates",
+          "type": "integer"
+        },
+        "rrf_k": {
+          "default": 60,
+          "minimum": 1,
+          "title": "Rrf K",
+          "type": "integer"
+        },
+        "visual_top_k": {
+          "default": 5,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Visual Top K",
+          "type": "integer"
+        },
+        "graph_max_hops": {
+          "default": 3,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Graph Max Hops",
+          "type": "integer"
+        },
+        "graph_limit": {
+          "default": 20,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Graph Limit",
+          "type": "integer"
+        }
+      },
+      "title": "RetrievalSettings",
+      "type": "object"
+    }
+  }
+}
