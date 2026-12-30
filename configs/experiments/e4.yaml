@@ -1,0 +1,8 @@
+experiment_id: E4
+name: E3 + GraphRAG
+tests: "Does the knowledge graph help cross-paper and multi-hop questions?"
+compare_with: E3
+factors:
+  retrieval: hybrid
+  rerank: true
+  graph: true

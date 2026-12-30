@@ -1,0 +1,11 @@
+experiment_id: S1
+name: Single agent
+tests: "Do five specialised roles beat one agent with the same tools and budget?"
+compare_with: E6
+factors:
+  retrieval: hybrid
+  rerank: true
+  graph: true
+  multimodal: true
+  verification: true
+  orchestration: single_agent

@@ -1,0 +1,9 @@
+experiment_id: E5
+name: E4 + multimodal
+tests: "Does looking at figures and tables as images help?"
+compare_with: E4
+factors:
+  retrieval: hybrid
+  rerank: true
+  graph: true
+  multimodal: true

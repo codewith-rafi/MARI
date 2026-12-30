@@ -1,0 +1,7 @@
+experiment_id: E3
+name: Hybrid RAG + reranking
+tests: "Does reranking put better evidence in front of the model?"
+compare_with: E2
+factors:
+  retrieval: hybrid
+  rerank: true

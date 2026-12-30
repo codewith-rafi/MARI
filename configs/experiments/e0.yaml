@@ -1,0 +1,5 @@
+experiment_id: E0
+name: Direct LLM
+tests: "Baseline: what does the model answer without any retrieval?"
+factors:
+  retrieval: none

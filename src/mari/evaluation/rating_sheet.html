@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer rating</title>
+<style>
+:root { color-scheme: light dark; --line: light-dark(#d5d8dc, #44484d); --soft: light-dark(#f4f5f6, #26292c);
+  --accent: light-dark(#1f5fa8, #82b4ee); }
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 0 auto; padding: 0 1rem 6rem; }
+header { position: sticky; top: 0; background: Canvas; border-bottom: 1px solid var(--line); padding: .75rem 0; z-index: 1;
+  display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+header .grow { flex: 1; }
+h1 { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
+h2 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+button, input, textarea { font: inherit; }
+button { padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); cursor: pointer; }
+button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: Canvas; }
+.key { background: var(--soft); border-radius: 8px; padding: .75rem 1rem; }
+.key p { margin: .25rem 0; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem 1rem; margin: 1rem 0; }
+.card.done { border-color: var(--accent); }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.muted { opacity: .7; font-size: .9rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+label.item { display: block; margin: .15rem 0; }
+blockquote { margin: .5rem 0; padding: .25rem .75rem; border-left: 3px solid var(--line); white-space: pre-wrap;
+  overflow-wrap: anywhere; max-height: 22rem; overflow: auto; }
+img { display: block; max-width: 100%; margin: .5rem 0; border: 1px solid var(--line); background: #fff; }
+textarea { width: 100%; box-sizing: border-box; min-height: 2.4rem; }
+.notice { background: #b3261e; color: #fff; padding: .5rem 1rem; border-radius: 6px; margin-top: .75rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <label>Your name <input id="rater" autocomplete="name" size="14"></label>
+  <span id="progress" class="grow" role="status"></span>
+  <button id="back">Back</button>
+  <button id="next">Next</button>
+  <button id="save">Save ratings to a file</button>
+</header>
+<main id="main"></main>
+<script type="application/json" id="data">/*DATA*/null</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const storeKey = `rating:${data.campaign_id}:${data.sheet}`;  // another sheet must not show these ratings
+const pages = [...data.questions.map(q => ({ kind: "question", q })), ...data.claims.map(c => ({ kind: "claim", c }))];
+let state = { rater: "", page: 0, answers: {}, claims: {} };
+try { state = { ...state, ...JSON.parse(localStorage.getItem(storeKey) || "{}") }; } catch { /* storage is off */ }
+const $ = id => document.getElementById(id);
+
+function keep() {
+  try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch { /* the file download still works */ }
+  progress();
+}
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+function choice(options, current, pick) {
+  const row = el("div", { className: "row" });
+  for (const [value, label] of options) {
+    const button = el("button", { type: "button", textContent: label });
+    button.setAttribute("aria-pressed", String(current() === value));
+    button.onclick = () => {
+      pick(value);
+      for (const other of row.children) other.setAttribute("aria-pressed", String(other === button));
+      keep();
+    };
+    row.append(button);
+  }
+  return row;
+}
+function comment(entry) {
+  const box = el("textarea", { placeholder: "Comment (optional)", value: entry().comment || "" });
+  box.oninput = () => { entry().comment = box.value; keep(); };
+  return box;
+}
+const answerDone = a => state.answers[a.code]?.correctness !== undefined;
+const claimDone = c => state.claims[c.code]?.label !== undefined;
+
+function showQuestion(q) {
+  const key = el("div", { className: "key" },
+    el("p", {}, el("strong", { textContent: "Reference answer: " }), q.expected),
+    el("p", { className: "muted", textContent: q.evidence.join("; ") }));
+  $("main").append(el("h1", { textContent: q.question }), key);
+  q.answers.forEach((a, i) => {
+    const entry = () => (state.answers[a.code] ??= { question_id: q.question_id, items: [] });
+    const card = el("section", { className: "card" + (answerDone(a) ? " done" : "") },
+      el("h2", { textContent: "Answer " + (i + 1) }), el("div", { className: "text", textContent: a.text }));
+    card.append(el("h2", { textContent: "What does it contain?" }));
+    q.rubric.forEach((item, n) => {
+      const box = el("input", { type: "checkbox", checked: entry().items.includes(n) });
+      box.onchange = () => {
+        entry().items = entry().items.filter(x => x !== n).concat(box.checked ? [n] : []);
+        keep();
+      };
+      card.append(el("label", { className: "item" }, box, " " + item));
+    });
+    card.append(el("h2", { textContent: "Is it correct?" }),
+      choice([[1, "Correct"], [0.5, "Partly"], [0, "Wrong"]], () => entry().correctness,
+        value => { entry().correctness = value; card.classList.add("done"); }),
+      comment(entry));
+    $("main").append(card);
+  });
+}
+function showClaim(c) {
+  const entry = () => (state.claims[c.code] ??= {});
+  $("main").append(el("h1", { textContent: "Do the sources support this claim?" }),
+    el("div", { className: "key text", textContent: c.claim }));
+  for (const s of c.sources) {
+    $("main").append(el("h2", { textContent: s.where }), el("blockquote", { textContent: s.quote }));
+    if (s.reading) $("main").append(el("p", { className: "muted", textContent:
+      "Read from the image by a model. It can be wrong, so check it against the image:" }),
+      el("blockquote", { textContent: s.reading }));
+    if (s.image) $("main").append(el("img", { src: data.images[s.image], alt: "Crop of " + s.where }));
+    else if (s.reading) $("main").append(el("p", { className: "muted", textContent:
+      "The image is missing here. Open the paper at this page." }));
+  }
+  $("main").append(choice([["supported", "Fully supported"], ["partial", "Partly"], ["unsupported", "Not supported"],
+    ["contradicted", "Contradicted"]], () => entry().label, value => { entry().label = value; }), comment(entry));
+}
+function progress() {
+  const answers = data.questions.flatMap(q => q.answers);
+  $("progress").textContent = `${state.page + 1} / ${pages.length} · answers ${answers.filter(answerDone).length}/` +
+    `${answers.length} · claims ${data.claims.filter(claimDone).length}/${data.claims.length}`;
+}
+function show() {
+  state.page = Math.min(Math.max(state.page, 0), Math.max(pages.length - 1, 0));
+  $("main").replaceChildren();
+  if (data.notice) $("main").append(el("div", { className: "notice", textContent: data.notice }));
+  const page = pages[state.page];
+  if (!page) $("main").append(el("p", { textContent: "There is nothing to rate." }));
+  else if (page.kind === "question") {
+    $("main").append(el("p", { className: "muted", textContent:
+      "Correct: it answers the question and nothing it says about it conflicts with the reference. " +
+      "Partly: part is right, part is wrong or missing. Wrong: the main answer is wrong or missing. " +
+      "If the papers do not contain the answer, saying so is correct and a made-up answer is wrong." }));
+    showQuestion(page.q);
+  } else showClaim(page.c);
+  $("back").disabled = state.page === 0;
+  $("next").disabled = state.page >= pages.length - 1;
+  keep();
+  scrollTo(0, 0);
+}
+$("rater").value = state.rater;
+$("rater").oninput = () => { state.rater = $("rater").value; keep(); };
+$("back").onclick = () => { state.page--; show(); };
+$("next").onclick = () => { state.page++; show(); };
+$("save").onclick = () => {
+  const name = state.rater.trim(), rater = name + data.rater_suffix;
+  if (!name) { $("progress").textContent = "Enter your name first."; $("rater").focus(); return; }
+  const answers = data.questions.flatMap(q => q.answers.filter(answerDone).map(a => {
+    const r = state.answers[a.code];
+    return { blind_code: a.code, question_id: q.question_id, rater, correctness: r.correctness,
+      completeness: q.rubric.length ? r.items.length / q.rubric.length : r.correctness, comment: r.comment || null };
+  }));
+  const claims = data.claims.filter(claimDone).map(c =>
+    ({ blind_code: c.code, rater, label: state.claims[c.code].label, comment: state.claims[c.code].comment || null }));
+  const body = JSON.stringify({ campaign_id: data.campaign_id, rater, saved_at: new Date().toISOString(), answers, claims }, null, 1);
+  const link = el("a", { href: URL.createObjectURL(new Blob([body], { type: "application/json" })),
+    download: `ratings-${data.campaign_id}-${rater.replace(/[^\p{L}\p{N}]+/gu, "-")}.json` });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+};
+show();
+</script>
+</body>
+</html>

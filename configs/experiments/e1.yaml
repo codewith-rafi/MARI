@@ -1,0 +1,6 @@
+experiment_id: E1
+name: Dense text RAG
+tests: "Does retrieving passages help at all?"
+compare_with: E0
+factors:
+  retrieval: dense

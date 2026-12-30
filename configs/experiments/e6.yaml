@@ -1,0 +1,11 @@
+experiment_id: E6
+name: E5 + claim verification
+tests: "Does checking each claim make citations more reliable?"
+compare_with: E5
+whole_system_against: E1
+factors:
+  retrieval: hybrid
+  rerank: true
+  graph: true
+  multimodal: true
+  verification: true

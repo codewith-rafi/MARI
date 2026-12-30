@@ -1,0 +1,6 @@
+experiment_id: E2
+name: Hybrid RAG
+tests: "Does adding BM25 to dense retrieval help?"
+compare_with: E1
+factors:
+  retrieval: hybrid
